@@ -1,0 +1,296 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  user_id        Int      @id @default(autoincrement())
+  name           String
+  email          String   @unique
+  password       String
+  phone          String?
+  address        String?
+  role           String   @default("customer") // customer | seller | admin
+  wallet_balance Float    @default(0.0)
+  created_at     DateTime @default(now())
+
+  seller              Seller?
+  orders              Order[]
+  reviews             Review[]
+  returns             ReturnRequest[]
+  tickets             SupportTicket[]
+  wishlist            WishlistItem[]
+  saved_addresses     SavedAddress[]
+  notifications       Notification[]
+  wallet_transactions WalletTransaction[]
+  questions           ProductQuestion[]
+
+  @@map("Users")
+}
+
+model Seller {
+  seller_id   Int     @id @default(autoincrement())
+  user_id     Int     @unique
+  shop_name   String
+  contact     String
+  description String?
+  is_verified Boolean @default(true)
+
+  user     User              @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  products Product[]
+  answers  ProductQuestion[]
+
+  @@map("Sellers")
+}
+
+model Category {
+  category_id   Int    @id @default(autoincrement())
+  category_name String @unique
+
+  products Product[]
+
+  @@map("Categories")
+}
+
+model Product {
+  product_id       Int      @id @default(autoincrement())
+  seller_id        Int
+  category_id      Int
+  product_name     String
+  brand            String?
+  tags             String?
+  description      String
+  price            Float
+  flash_sale_price Float?
+  is_flash_sale    Boolean  @default(false)
+  stock_quantity   Int
+  image_url        String?
+  created_at       DateTime @default(now())
+
+  seller      Seller            @relation(fields: [seller_id], references: [seller_id], onDelete: Cascade)
+  category    Category          @relation(fields: [category_id], references: [category_id], onDelete: Cascade)
+  variants    ProductVariant[]
+  order_items OrderItem[]
+  reviews     Review[]
+  wishlist    WishlistItem[]
+  questions   ProductQuestion[]
+
+  @@index([product_name])
+  @@index([brand])
+  @@index([category_id])
+  @@map("Products")
+}
+
+model ProductVariant {
+  variant_id     Int    @id @default(autoincrement())
+  product_id     Int
+  sku            String @unique
+  label          String // e.g. "Obsidian Black", "Size L / Navy"
+  price_delta    Float  @default(0.0)
+  stock_quantity Int
+
+  product Product @relation(fields: [product_id], references: [product_id], onDelete: Cascade)
+
+  @@map("Product_Variants")
+}
+
+model ProductQuestion {
+  question_id           Int       @id @default(autoincrement())
+  product_id            Int
+  user_id               Int
+  question              String
+  answer                String?
+  answered_by_seller_id Int?
+  created_at            DateTime  @default(now())
+  answered_at           DateTime?
+
+  product Product @relation(fields: [product_id], references: [product_id], onDelete: Cascade)
+  user    User    @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  seller  Seller? @relation(fields: [answered_by_seller_id], references: [seller_id], onDelete: SetNull)
+
+  @@map("Product_Questions")
+}
+
+model Voucher {
+  voucher_id       Int      @id @default(autoincrement())
+  code             String   @unique
+  discount_type    String // PERCENT | FIXED
+  discount_value   Float
+  min_order_amount Float    @default(0.0)
+  max_uses         Int      @default(100)
+  used_count       Int      @default(0)
+  expires_at       DateTime
+  is_active        Boolean  @default(true)
+
+  @@map("Vouchers")
+}
+
+model SavedAddress {
+  address_id     Int     @id @default(autoincrement())
+  user_id        Int
+  label          String // Home | Office
+  recipient_name String
+  phone          String
+  address_line   String
+  city           String  @default("Dhaka")
+  is_default     Boolean @default(false)
+
+  user User @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+
+  @@map("Saved_Addresses")
+}
+
+model Notification {
+  notification_id Int      @id @default(autoincrement())
+  user_id         Int
+  title           String
+  message         String
+  link            String?
+  is_read         Boolean  @default(false)
+  created_at      DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+
+  @@map("Notifications")
+}
+
+model WalletTransaction {
+  txn_id      Int      @id @default(autoincrement())
+  user_id     Int
+  type        String // CREDIT | DEBIT
+  amount      Float
+  description String
+  created_at  DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+
+  @@map("Wallet_Transactions")
+}
+
+model Order {
+  order_id         Int      @id @default(autoincrement())
+  user_id          Int
+  order_date       DateTime @default(now())
+  total_amount     Float
+  discount_amount  Float    @default(0.0)
+  voucher_code     String?
+  delivery_fee     Float    @default(0.0)
+  shipping_address String
+  order_status     String   @default("Pending") // Pending | Confirmed | Packed | Shipped | Delivered | Cancelled
+
+  user        User        @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  order_items OrderItem[]
+  payments    Payment[]
+
+  @@map("Orders")
+}
+
+model OrderItem {
+  order_item_id Int     @id @default(autoincrement())
+  order_id      Int
+  product_id    Int
+  variant_label String?
+  quantity      Int
+  unit_price    Float
+
+  order   Order          @relation(fields: [order_id], references: [order_id], onDelete: Cascade)
+  product Product        @relation(fields: [product_id], references: [product_id], onDelete: Cascade)
+  review  Review?
+  returns ReturnRequest?
+
+  @@map("Order_Items")
+}
+
+model Payment {
+  payment_id     Int    @id @default(autoincrement())
+  order_id       Int
+  payment_method String // COD | bKash_Demo | Card_Demo | Wallet
+  amount         Float
+  payment_status String // Pending | Paid | Failed | Refunded
+  transaction_id String @unique
+
+  order Order @relation(fields: [order_id], references: [order_id], onDelete: Cascade)
+
+  @@map("Payments")
+}
+
+model Review {
+  review_id         Int      @id @default(autoincrement())
+  user_id           Int
+  product_id        Int
+  order_item_id     Int      @unique
+  rating            Int
+  comment           String
+  verified_purchase Boolean  @default(true)
+  is_flagged        Boolean  @default(false)
+  flag_reason       String?
+  moderation_status String   @default("approved") // approved | flagged | hidden
+  review_date       DateTime @default(now())
+
+  user       User      @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  product    Product   @relation(fields: [product_id], references: [product_id], onDelete: Cascade)
+  order_item OrderItem @relation(fields: [order_item_id], references: [order_item_id], onDelete: Cascade)
+
+  @@map("Reviews")
+}
+
+model ReturnRequest {
+  return_id     Int      @id @default(autoincrement())
+  order_item_id Int      @unique
+  user_id       Int
+  reason        String
+  return_status String   @default("Request Submitted")
+  refund_amount Float
+  request_date  DateTime @default(now())
+
+  order_item OrderItem             @relation(fields: [order_item_id], references: [order_item_id], onDelete: Cascade)
+  user       User                  @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  history    ReturnStatusHistory[]
+
+  @@map("Returns")
+}
+
+model ReturnStatusHistory {
+  history_id Int      @id @default(autoincrement())
+  return_id  Int
+  status     String
+  note       String?
+  changed_at DateTime @default(now())
+
+  return_request ReturnRequest @relation(fields: [return_id], references: [return_id], onDelete: Cascade)
+
+  @@map("Return_Status_History")
+}
+
+model SupportTicket {
+  ticket_id   Int      @id @default(autoincrement())
+  user_id     Int
+  order_id    Int?
+  subject     String
+  message     String
+  status      String   @default("Open") // Open | In Progress | Resolved
+  admin_reply String?
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  user User @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+
+  @@map("Support_Tickets")
+}
+
+model WishlistItem {
+  wishlist_id Int      @id @default(autoincrement())
+  user_id     Int
+  product_id  Int
+  created_at  DateTime @default(now())
+
+  user    User    @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  product Product @relation(fields: [product_id], references: [product_id], onDelete: Cascade)
+
+  @@unique([user_id, product_id])
+  @@map("Wishlist_Items")
+}
