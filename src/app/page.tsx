@@ -16,6 +16,7 @@ import {
   Clock,
   BadgeCheck,
   Store,
+  ShieldCheck,
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
@@ -193,9 +194,18 @@ export default function HomePage() {
               database-level locking, and every return is tracked step by step.
             </p>
             <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-semibold text-slate-200">
-              <span className="rounded-lg bg-white/10 px-2.5 py-1">✓ Delivered-Only Reviews</span>
-              <span className="rounded-lg bg-white/10 px-2.5 py-1">⚡ Real-Time Stock Lock</span>
-              <span className="rounded-lg bg-white/10 px-2.5 py-1">💳 7-Day Wallet Refunds</span>
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1">
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                Delivered-Only Reviews
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1">
+                <Zap className="h-3.5 w-3.5 text-amber-400" />
+                Real-Time Stock Lock
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                7-Day Wallet Refunds
+              </span>
             </div>
           </div>
 
