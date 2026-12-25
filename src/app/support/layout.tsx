@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Inbox, UserCheck, Users } from "lucide-react";
+import { Inbox, ShieldCheck, UserCheck, Users } from "lucide-react";
 import { DashboardShell, type NavItem } from "@/components/DashboardShell";
 import { useApp } from "@/context/AppContext";
 
@@ -29,6 +30,17 @@ export default function SupportLayout({ children }: { children: React.ReactNode 
       subtitle={user ? `${user.name} (${user.role.replace("_", " ")})` : "Unified Helpdesk"}
       theme="dark"
       items={items}
+      headerExtra={
+        user?.role === "admin" ? (
+          <Link
+            href="/admin"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-slate-800 px-2.5 py-1.5 text-[11px] font-bold text-emerald-400 hover:bg-slate-700"
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            ← Back to Admin Console
+          </Link>
+        ) : undefined
+      }
     >
       {children}
     </DashboardShell>
