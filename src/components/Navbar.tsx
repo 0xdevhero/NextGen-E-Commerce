@@ -61,9 +61,16 @@ export function Navbar() {
     }
   };
 
+  const isSupportStaff =
+    user?.role === "support_agent" || user?.role === "support_lead";
+
   const handleLogout = async () => {
+    const role = user?.role;
     await logout();
-    router.push("/login");
+    if (role === "support_agent" || role === "support_lead") router.push("/support/login");
+    else if (role === "admin") router.push("/admin/login");
+    else if (role === "seller") router.push("/seller/login");
+    else router.push("/login");
   };
 
   const linkClass = (href: string) =>
@@ -87,10 +94,12 @@ export function Navbar() {
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex">
-            <Link href="/" className={linkClass("/")}>
-              Shop
-            </Link>
-            {user && (
+            {!isSupportStaff && (
+              <Link href="/" className={linkClass("/")}>
+                Shop
+              </Link>
+            )}
+            {user && !isSupportStaff && (
               <>
                 <Link href="/account" className={linkClass("/account")}>
                   <span className="inline-flex items-center gap-1.5">
@@ -216,29 +225,41 @@ export function Navbar() {
             </Link>
           )}
 
-          <Link
-            href="/checkout"
-            className="relative inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
-          >
-            <ShoppingCart className="h-4 w-4" />
-            <span className="hidden sm:inline">Checkout</span>
-            {cartCount > 0 && (
-              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F85606] px-1.5 text-xs font-bold text-white">
-                {cartCount}
-              </span>
-            )}
-          </Link>
+          {!isSupportStaff && (
+            <Link
+              href="/checkout"
+              className="relative inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            >
+              <ShoppingCart className="h-4 w-4" />
+              <span className="hidden sm:inline">Checkout</span>
+              {cartCount > 0 && (
+                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F85606] px-1.5 text-xs font-bold text-white">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+          )}
 
           {user ? (
             <div className="flex items-center gap-2">
-              <Link
-                href="/account/profile"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
-                title="Edit Profile & Password"
-              >
-                <UserCircle className="h-4 w-4 text-slate-500" />
-                <span className="hidden sm:inline max-w-28 truncate">{user.name}</span>
-              </Link>
+              {isSupportStaff ? (
+                <Link
+                  href="/support/me"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  <UserCircle className="h-4 w-4 text-slate-500" />
+                  <span className="hidden sm:inline max-w-28 truncate">{user.name}</span>
+                </Link>
+              ) : (
+                <Link
+                  href="/account/profile"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  title="Edit Profile & Password"
+                >
+                  <UserCircle className="h-4 w-4 text-slate-500" />
+                  <span className="hidden sm:inline max-w-28 truncate">{user.name}</span>
+                </Link>
+              )}
               <button
                 onClick={handleLogout}
                 className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
@@ -262,21 +283,25 @@ export function Navbar() {
       {/* Mobile & tablet quick nav */}
       {user && (
         <div className="flex items-center gap-2 overflow-x-auto border-t border-slate-100 px-4 py-2 lg:hidden">
-          <Link href="/" className={linkClass("/")}>
-            Shop
-          </Link>
-          <Link href="/account" className={linkClass("/account")}>
-            Account
-          </Link>
-          <Link href="/account/orders" className={linkClass("/account/orders")}>
-            Orders
-          </Link>
-          <Link href="/account/wishlist" className={linkClass("/account/wishlist")}>
-            Wishlist
-          </Link>
-          <Link href="/account/support" className={linkClass("/account/support")}>
-            Help
-          </Link>
+          {!isSupportStaff && (
+            <>
+              <Link href="/" className={linkClass("/")}>
+                Shop
+              </Link>
+              <Link href="/account" className={linkClass("/account")}>
+                Account
+              </Link>
+              <Link href="/account/orders" className={linkClass("/account/orders")}>
+                Orders
+              </Link>
+              <Link href="/account/wishlist" className={linkClass("/account/wishlist")}>
+                Wishlist
+              </Link>
+              <Link href="/account/support" className={linkClass("/account/support")}>
+                Help
+              </Link>
+            </>
+          )}
           {(user.role === "seller" || user.role === "admin") && (
             <Link href="/seller" className={linkClass("/seller")}>
               Seller Studio

@@ -26,6 +26,9 @@ export async function middleware(req: NextRequest) {
       url.searchParams.set("next", pathname);
       return NextResponse.redirect(url);
     }
+    if (session.role === "support_agent" || session.role === "support_lead") {
+      return NextResponse.redirect(new URL("/support", req.url));
+    }
     return NextResponse.next();
   }
 

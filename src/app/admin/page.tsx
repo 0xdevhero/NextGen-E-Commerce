@@ -32,7 +32,7 @@ export default function AdminOverviewPage() {
       .then((d) => setData(d));
   }, []);
 
-  if (!data) {
+  if (!data?.metrics) {
     return <div className="rounded-2xl bg-white p-8 text-xs text-slate-500">Loading command center...</div>;
   }
 
