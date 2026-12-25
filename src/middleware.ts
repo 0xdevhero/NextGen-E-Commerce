@@ -45,11 +45,12 @@ export async function middleware(req: NextRequest) {
   }
 
   if (pathname.startsWith("/support")) {
+    if (session?.role === "admin") {
+      return NextResponse.redirect(new URL("/admin/support", req.url));
+    }
     const allowed =
       session &&
-      (session.role === "support_agent" ||
-        session.role === "support_lead" ||
-        session.role === "admin");
+      (session.role === "support_agent" || session.role === "support_lead");
     if (!allowed) {
       const url = new URL("/support/login", req.url);
       url.searchParams.set("next", pathname);
