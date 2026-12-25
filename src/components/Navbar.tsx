@@ -63,6 +63,8 @@ export function Navbar() {
 
   const isSupportStaff =
     user?.role === "support_agent" || user?.role === "support_lead";
+  const isAdmin = user?.role === "admin";
+  const isInternalStaff = isSupportStaff || isAdmin;
 
   const handleLogout = async () => {
     const role = user?.role;
@@ -94,12 +96,12 @@ export function Navbar() {
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex">
-            {!isSupportStaff && (
+            {!isInternalStaff && (
               <Link href="/" className={linkClass("/")}>
                 Shop
               </Link>
             )}
-            {user && !isSupportStaff && (
+            {user && !isInternalStaff && (
               <>
                 <Link href="/account" className={linkClass("/account")}>
                   <span className="inline-flex items-center gap-1.5">
@@ -127,7 +129,7 @@ export function Navbar() {
                 </Link>
               </>
             )}
-            {(user?.role === "seller" || user?.role === "admin") && (
+            {user?.role === "seller" && (
               <Link href="/seller" className={linkClass("/seller")}>
                 <span className="inline-flex items-center gap-1.5">
                   <Store className="h-4 w-4" />
@@ -225,7 +227,7 @@ export function Navbar() {
             </Link>
           )}
 
-          {!isSupportStaff && (
+          {!isInternalStaff && (
             <Link
               href="/checkout"
               className="relative inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
@@ -242,9 +244,9 @@ export function Navbar() {
 
           {user ? (
             <div className="flex items-center gap-2">
-              {isSupportStaff ? (
+              {isInternalStaff ? (
                 <Link
-                  href="/support/me"
+                  href={isAdmin ? "/admin" : "/support/me"}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
                 >
                   <UserCircle className="h-4 w-4 text-slate-500" />
@@ -283,7 +285,7 @@ export function Navbar() {
       {/* Mobile & tablet quick nav */}
       {user && (
         <div className="flex items-center gap-2 overflow-x-auto border-t border-slate-100 px-4 py-2 lg:hidden">
-          {!isSupportStaff && (
+          {!isInternalStaff && (
             <>
               <Link href="/" className={linkClass("/")}>
                 Shop
@@ -302,7 +304,7 @@ export function Navbar() {
               </Link>
             </>
           )}
-          {(user.role === "seller" || user.role === "admin") && (
+          {user.role === "seller" && (
             <Link href="/seller" className={linkClass("/seller")}>
               Seller Studio
             </Link>

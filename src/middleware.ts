@@ -29,6 +29,9 @@ export async function middleware(req: NextRequest) {
     if (session.role === "support_agent" || session.role === "support_lead") {
       return NextResponse.redirect(new URL("/support", req.url));
     }
+    if (session.role === "admin") {
+      return NextResponse.redirect(new URL("/admin", req.url));
+    }
     return NextResponse.next();
   }
 
