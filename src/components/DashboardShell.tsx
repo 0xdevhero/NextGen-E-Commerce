@@ -59,8 +59,8 @@ export function DashboardShell({
           <aside
             className={`flex w-full shrink-0 flex-col justify-between rounded-2xl border p-4 shadow-sm lg:sticky lg:top-20 lg:min-h-[calc(100vh-7rem)] lg:w-64 lg:self-start ${
               isDark
-                ? "border-slate-800 bg-slate-900 text-slate-100"
-                : "border-slate-200 bg-white text-slate-900"
+                ? "border-stone-800 bg-stone-950 text-stone-100"
+                : "glass-surface border-stone-200/80 text-stone-900"
             }`}
           >
             <div>
@@ -105,12 +105,14 @@ export function DashboardShell({
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`flex shrink-0 items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-all duration-150 ${
+                      className={`flex shrink-0 items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all duration-150 ${
                         active
-                          ? "bg-gradient-to-r from-[#EA580C] to-orange-600 text-white shadow-sm"
+                          ? isDark
+                            ? "bg-amber-700 text-white shadow-sm"
+                            : "bg-stone-900 text-white shadow-sm"
                           : isDark
-                            ? "text-slate-300 hover:bg-slate-800 hover:text-white"
-                            : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                            ? "text-stone-300 hover:bg-stone-800 hover:text-white"
+                            : "text-stone-600 hover:bg-stone-100 hover:text-stone-950"
                       }`}
                     >
                       <span className="flex items-center gap-2">

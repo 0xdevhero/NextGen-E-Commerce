@@ -48,23 +48,23 @@ export default function AccountOverviewPage() {
   return (
     <div className="space-y-5">
       {/* Professional Account Hero Banner */}
-      <div className="relative overflow-hidden rounded-2xl border border-emerald-900/15 bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 p-6 text-white shadow-sm">
+      <div className="relative overflow-hidden rounded-2xl border border-stone-800 bg-stone-950 p-6 text-white shadow-md">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-lg font-extrabold text-white shadow-inner">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-700 text-lg font-extrabold text-white shadow-inner">
               {user ? user.name.charAt(0).toUpperCase() : "U"}
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-lg font-extrabold tracking-tight text-white">
+                <h1 className="text-xl font-bold tracking-tight text-white">
                   {user ? user.name : "My Account"}
                 </h1>
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">
+                <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-bold text-amber-300">
                   <ShieldCheck className="h-3 w-3" />
                   Verified Member
                 </span>
               </div>
-              <p className="mt-0.5 text-xs text-slate-300">
+              <p className="mt-0.5 text-xs text-stone-300">
                 {user?.email || "Manage orders, returns, wallet balance, and support tickets"}
               </p>
             </div>

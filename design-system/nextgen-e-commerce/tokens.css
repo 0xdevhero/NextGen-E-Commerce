@@ -8,24 +8,31 @@
 
 /* === SEMANTIC === */
 :root {
-  --color-primary: #059669;
-  --color-on-primary: #000000;
-  --color-secondary: #10B981;
-  --color-on-secondary: #0F172A;
-  --color-accent: #EA580C;
-  --color-on-accent: #000000;
-  --color-background: #ECFDF5;
-  --color-foreground: #064E3B;
+  --color-primary: #1C1917;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #44403C;
+  --color-on-secondary: #FFFFFF;
+  --color-accent: #A16207;
+  --color-on-accent: #FFFFFF;
+  --color-background: #FAFAF9;
+  --color-foreground: #0C0A09;
   --color-card: #FFFFFF;
-  --color-card-foreground: #064E3B;
-  --color-muted: #E8F1F3;
+  --color-card-foreground: #0C0A09;
+  --color-muted: #E8ECF0;
   --color-muted-foreground: #475569;
-  --color-border: #A7F3D0;
+  --color-border: #D6D3D1;
   --color-destructive: #DC2626;
   --color-on-destructive: #FFFFFF;
-  --color-ring: #059669;
-  --font-heading: Rubik, sans-serif;
-  --font-body: "Nunito Sans", sans-serif;
+  --color-ring: #1C1917;
+  --font-heading: Cormorant, serif;
+  --font-body: Montserrat, sans-serif;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
 }
 
 /* === COMPONENTS === */

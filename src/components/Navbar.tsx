@@ -70,13 +70,13 @@ export function TopBrandBar() {
   const homeHref = isAdmin ? "/admin" : isSupportStaff ? "/support" : "/";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="flex h-14 items-center justify-between px-4 sm:px-6">
+    <header className="glass-surface sticky top-0 z-40 border-b border-stone-200/80">
+      <div className="flex h-15 items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={toggleSidebar}
-            className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+            className="rounded-xl border border-stone-200 bg-white/70 p-1.5 text-stone-600 transition hover:bg-stone-100 hover:text-stone-950"
             title={sidebarOpen ? "Hide Sidebar" : "Show Sidebar"}
             aria-label={sidebarOpen ? "Hide Sidebar" : "Show Sidebar"}
           >
@@ -149,18 +149,18 @@ export function TopBrandBar() {
           )}
 
           {user ? (
-            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 py-1 pl-1.5 pr-3">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">
+            <div className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white/90 py-1 pl-1.5 pr-3 shadow-2xs">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-stone-900 text-[11px] font-bold text-white">
                 {user.name.charAt(0).toUpperCase()}
               </span>
-              <span className="hidden text-xs font-semibold text-slate-700 sm:inline">
+              <span className="hidden text-xs font-semibold text-stone-800 sm:inline">
                 {user.name}
               </span>
             </div>
           ) : (
             <Link
               href="/login"
-              className="rounded-lg bg-[#F85606] px-3 py-1.5 text-xs font-semibold text-white hover:bg-orange-600"
+              className="rounded-xl bg-stone-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-stone-800"
             >
               Sign In
             </Link>
@@ -204,12 +204,12 @@ export function Navbar() {
   const linkClass = (href: string) =>
     `flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all duration-150 ${
       pathname === href
-        ? "bg-gradient-to-r from-emerald-600 to-emerald-700 text-white shadow-sm ring-1 ring-emerald-500/20"
-        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+        ? "bg-stone-900 text-white shadow-sm"
+        : "text-stone-600 hover:bg-stone-100 hover:text-stone-950"
     }`;
 
   return (
-    <aside className="flex w-full shrink-0 flex-col justify-between border-b border-slate-200 bg-white p-4 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:w-60 lg:border-b-0 lg:border-r">
+    <aside className="glass-surface flex w-full shrink-0 flex-col justify-between border-b border-stone-200/80 p-4 lg:sticky lg:top-15 lg:h-[calc(100vh-3.75rem)] lg:w-60 lg:border-b-0 lg:border-r">
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">

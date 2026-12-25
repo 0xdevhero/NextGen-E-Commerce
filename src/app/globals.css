@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #059669;
-  --color-secondary: #10B981;
-  --color-accent: #EA580C;
-  --color-background: #F8FAFC;
-  --color-foreground: #0F172A;
-  --color-muted: #E2E8F0;
-  --color-muted-foreground: #475569;
-  --color-ring: #059669;
+  --color-primary: #1C1917;
+  --color-secondary: #44403C;
+  --color-accent: #A16207;
+  --color-background: #FAFAF9;
+  --color-foreground: #0C0A09;
+  --color-muted: #F5F5F4;
+  --color-muted-foreground: #57534E;
+  --color-border: #E7E5E4;
+  --color-ring: #1C1917;
 }
 
 @layer base {
@@ -20,14 +21,19 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: var(--font-body), "Nunito Sans", system-ui, sans-serif;
-    line-height: 1.55;
+    font-family: var(--font-body), "Montserrat", system-ui, sans-serif;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading), "Rubik", system-ui, sans-serif;
-    letter-spacing: -0.015em;
+  h1, h2 {
+    font-family: var(--font-heading), "Cormorant", Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+
+  h3, h4, h5, h6 {
+    font-family: var(--font-body), "Montserrat", system-ui, sans-serif;
+    letter-spacing: -0.01em;
   }
 
   button,
@@ -40,16 +46,16 @@
   select {
     appearance: none;
     -webkit-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%2344403C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 0.65rem center;
-    background-size: 1rem;
-    padding-right: 2.25rem !important;
-    transition: border-color 150ms ease, box-shadow 150ms ease;
+    background-position: right 0.7rem center;
+    background-size: 0.95rem;
+    padding-right: 2.3rem !important;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
   }
 
   select:hover {
-    border-color: #10b981;
+    border-color: #78716c;
   }
 
   button:focus-visible,
@@ -62,32 +68,31 @@
   }
 }
 
-/* Sleek scrollbar */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #d6d3d1;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
-
-/* Subtle dot-grid surface helper */
-.bg-dot-grid {
-  background-image: radial-gradient(rgba(16, 185, 129, 0.16) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background: #a8a29e;
 }
 
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
