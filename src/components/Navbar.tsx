@@ -19,6 +19,7 @@ import {
   Headset,
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { BrandLogo } from "@/components/BrandLogo";
 
 interface NotificationRow {
   notification_id: number;
@@ -86,15 +87,7 @@ export function TopBrandBar() {
             )}
           </button>
 
-          <Link href={homeHref} className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F85606] text-sm font-bold text-white">
-              N
-            </span>
-            <span className="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-              NextGen{" "}
-              <span className="hidden font-normal text-slate-500 sm:inline">E-Commerce</span>
-            </span>
-          </Link>
+          <BrandLogo href={homeHref} size="sm" showTagline />
         </div>
 
         <div className="flex items-center gap-2.5">
@@ -204,9 +197,9 @@ export function Navbar() {
   };
 
   const linkClass = (href: string) =>
-    `flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
+    `flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold transition-all duration-150 ${
       pathname === href
-        ? "bg-[#F85606] text-white"
+        ? "bg-gradient-to-r from-emerald-600 to-emerald-700 text-white shadow-sm"
         : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
     }`;
 

@@ -105,9 +105,9 @@ export function DashboardShell({
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`flex shrink-0 items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
+                      className={`flex shrink-0 items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-all duration-150 ${
                         active
-                          ? "bg-[#F85606] text-white"
+                          ? "bg-gradient-to-r from-[#EA580C] to-orange-600 text-white shadow-sm"
                           : isDark
                             ? "text-slate-300 hover:bg-slate-800 hover:text-white"
                             : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
@@ -156,7 +156,7 @@ export function DashboardShell({
         )}
 
         {/* Main Content */}
-        <div className="min-w-0 flex-1">{children}</div>
+        <div className="min-w-0 flex-1 animate-fade-up">{children}</div>
       </div>
     </div>
   );

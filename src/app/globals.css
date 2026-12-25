@@ -13,6 +13,7 @@
 
 @layer base {
   html {
+    scroll-behavior: smooth;
     scrollbar-gutter: stable;
   }
 
@@ -20,11 +21,13 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body), "Nunito Sans", system-ui, sans-serif;
-    line-height: 1.5;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading), "Rubik", system-ui, sans-serif;
+    letter-spacing: -0.015em;
   }
 
   button,
@@ -42,6 +45,43 @@
     outline: 2px solid var(--color-ring);
     outline-offset: 2px;
   }
+}
+
+/* Sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Subtle dot-grid surface helper */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(16, 185, 129, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.28s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Rubik, Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/context/AppContext";
 import { Navbar, TopBrandBar } from "@/components/Navbar";
+import { BrandLogo } from "@/components/BrandLogo";
 
 const rubik = Rubik({
   subsets: ["latin"],
@@ -37,8 +39,49 @@ export default function RootLayout({
               <Navbar />
               <div className="flex min-w-0 flex-1 flex-col">
                 <main className="flex-1">{children}</main>
-                <footer className="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
-                  NextGen E-Commerce — Verified Reviews • Atomic Inventory • Transparent Refunds
+                <footer className="mt-10 border-t border-slate-200 bg-white">
+                  <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-8 text-xs text-slate-600 sm:grid-cols-3 sm:px-6">
+                    <div className="space-y-2">
+                      <BrandLogo size="sm" showTagline />
+                      <p className="text-slate-500">
+                        Verified-purchase reviews, atomic flash-sale inventory, and transparent
+                        wallet refunds.
+                      </p>
+                    </div>
+                    <div>
+                      <p className="mb-2 font-bold uppercase tracking-wider text-slate-900">
+                        Portals
+                      </p>
+                      <ul className="space-y-1.5">
+                        <li>
+                          <Link href="/account" className="hover:text-emerald-700">
+                            Customer Account
+                          </Link>
+                        </li>
+                        <li>
+                          <Link href="/seller/login" className="hover:text-emerald-700">
+                            Seller Studio
+                          </Link>
+                        </li>
+                        <li>
+                          <Link href="/support/login" className="hover:text-emerald-700">
+                            Support Team Desk
+                          </Link>
+                        </li>
+                      </ul>
+                    </div>
+                    <div>
+                      <p className="mb-2 font-bold uppercase tracking-wider text-slate-900">
+                        Academic Project
+                      </p>
+                      <p className="text-slate-500">
+                        CSE346.17 ISD &amp; SE Lab — Southeast University
+                      </p>
+                      <p className="mt-1 text-slate-400">
+                        © {new Date().getFullYear()} NextGen E-Commerce
+                      </p>
+                    </div>
+                  </div>
                 </footer>
               </div>
             </div>

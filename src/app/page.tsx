@@ -177,20 +177,26 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 space-y-5">
       {/* Feature-Rich Vibrant Showcase Hero */}
-      <section className="relative overflow-hidden rounded-2xl border border-emerald-900/20 bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-900 p-6 text-white shadow-sm sm:p-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+      <section className="relative overflow-hidden rounded-2xl border border-emerald-900/20 bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-900 p-6 text-white shadow-md sm:p-8">
+        <div className="bg-dot-grid pointer-events-none absolute inset-0 opacity-40" />
+        <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-300">
               <BadgeCheck className="h-3.5 w-3.5" />
               Verified Marketplace • Atomic Stock • Instant Wallet Refunds
             </div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+            <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
               Shop Verified Brands with Zero Overselling
             </h1>
             <p className="text-sm text-slate-300">
               Every review is tied to a delivered order, every flash-sale item is protected by
               database-level locking, and every return is tracked step by step.
             </p>
+            <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-semibold text-slate-200">
+              <span className="rounded-lg bg-white/10 px-2.5 py-1">✓ Delivered-Only Reviews</span>
+              <span className="rounded-lg bg-white/10 px-2.5 py-1">⚡ Real-Time Stock Lock</span>
+              <span className="rounded-lg bg-white/10 px-2.5 py-1">💳 7-Day Wallet Refunds</span>
+            </div>
           </div>
 
           <div className="flex flex-col items-start gap-2.5 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm lg:items-end">
@@ -272,9 +278,9 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Category Quick-Tabs */}
+        {/* Category Quick-Tabs (Smooth Horizontal Scroll) */}
         {categories.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+          <div className="mt-3 flex snap-x gap-2 overflow-x-auto border-t border-slate-100 pt-3 pb-1">
             <button
               type="button"
               onClick={() => setCategory("")}
@@ -443,13 +449,13 @@ export default function HomePage() {
                     className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
                   >
                     <div>
-                      <div className="relative bg-slate-50">
-                        <Link href={`/products/${p.product_id}`} className="block">
+                      <div className="relative overflow-hidden bg-slate-50">
+                        <Link href={`/products/${p.product_id}`} className="block overflow-hidden">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={p.image_url || "/api/product-image"}
                             alt={p.product_name}
-                            className="h-44 w-full object-cover"
+                            className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105"
                           />
                         </Link>
                         {p.is_flash_sale && (
@@ -614,6 +620,36 @@ export default function HomePage() {
           )}
         </section>
       </div>
+
+      {/* Platform Trust & Guarantees Showcase */}
+      <section className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          {
+            title: "Verified Purchases Only",
+            desc: "Reviews are unlocked only after order delivery — zero fake ratings.",
+          },
+          {
+            title: "Atomic Stock Locking",
+            desc: "Concurrent flash-sale checkouts never oversell inventory.",
+          },
+          {
+            title: "Transparent Refunds",
+            desc: "Track returns step by step with instant NextGen Wallet credits.",
+          },
+          {
+            title: "Unified Support Desk",
+            desc: "Dedicated support agents for both buyers and verified sellers.",
+          },
+        ].map((item) => (
+          <div
+            key={item.title}
+            className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+          >
+            <h3 className="text-xs font-extrabold text-emerald-700">{item.title}</h3>
+            <p className="mt-1 text-xs text-slate-600">{item.desc}</p>
+          </div>
+        ))}
+      </section>
     </div>
   );
 }
