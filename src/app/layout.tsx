@@ -16,14 +16,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
         <AppProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-            NextGen E-Commerce (CSE346.17 ISD Lab) — Southeast University • Verified Reviews • Atomic
-            Inventory • Transparent Refunds
-          </footer>
+          <div className="flex min-h-screen flex-col lg:flex-row">
+            <Navbar />
+            <div className="flex min-w-0 flex-1 flex-col">
+              <main className="flex-1">{children}</main>
+              <footer className="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
+                NextGen E-Commerce — Verified Reviews • Atomic Inventory • Transparent Refunds
+              </footer>
+            </div>
+          </div>
         </AppProvider>
       </body>
     </html>
