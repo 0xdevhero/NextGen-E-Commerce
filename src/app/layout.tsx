@@ -50,22 +50,22 @@ export default function RootLayout({
                     </div>
                     <div>
                       <p className="mb-2 font-bold uppercase tracking-wider text-slate-900">
-                        Portals
+                        Customer Care
                       </p>
                       <ul className="space-y-1.5">
                         <li>
-                          <Link href="/account" className="hover:text-emerald-700">
-                            Customer Account
+                          <Link href="/account/orders" className="hover:text-emerald-700">
+                            Track My Order
                           </Link>
                         </li>
                         <li>
-                          <Link href="/seller/login" className="hover:text-emerald-700">
-                            Seller Studio
+                          <Link href="/account/returns" className="hover:text-emerald-700">
+                            7-Day Return &amp; Refund Policy
                           </Link>
                         </li>
                         <li>
-                          <Link href="/support/login" className="hover:text-emerald-700">
-                            Support Team Desk
+                          <Link href="/account/support" className="hover:text-emerald-700">
+                            Help &amp; Support Center
                           </Link>
                         </li>
                       </ul>
