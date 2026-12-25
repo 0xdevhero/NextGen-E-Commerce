@@ -46,7 +46,7 @@ export async function middleware(req: NextRequest) {
 
   if (pathname.startsWith("/support")) {
     if (session?.role === "admin") {
-      return NextResponse.redirect(new URL("/admin/support", req.url));
+      return NextResponse.redirect(new URL("/admin", req.url));
     }
     const allowed =
       session &&

@@ -10,7 +10,6 @@ import {
   Store,
   TicketPercent,
   History,
-  Headset,
 } from "lucide-react";
 import { DashboardShell, type NavItem } from "@/components/DashboardShell";
 import { useApp } from "@/context/AppContext";
@@ -32,7 +31,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: "/admin/sellers", label: "Sellers & Payouts", icon: <Store className="h-4 w-4" /> },
     { href: "/admin/vouchers", label: "Vouchers", icon: <TicketPercent className="h-4 w-4" /> },
     { href: "/admin/audit-log", label: "Audit Log", icon: <History className="h-4 w-4" /> },
-    { href: "/admin/support", label: "Support Oversight", icon: <Headset className="h-4 w-4" /> },
   ];
 
   return (
