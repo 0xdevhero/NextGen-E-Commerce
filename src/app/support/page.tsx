@@ -311,8 +311,9 @@ export default function UnifiedSupportInboxPage() {
                     }`}
                   >
                     <div className="mb-1 flex items-center justify-between text-[10px] opacity-75">
-                      <span className="font-bold">
-                        {m.is_internal && "🔒 Internal Note • "}
+                      <span className="inline-flex items-center gap-1 font-bold">
+                        {m.is_internal && <Lock className="h-3 w-3" />}
+                        {m.is_internal && "Internal Note • "}
                         {m.sender.name} ({m.sender_role})
                       </span>
                       <span>{new Date(m.created_at).toLocaleString()}</span>

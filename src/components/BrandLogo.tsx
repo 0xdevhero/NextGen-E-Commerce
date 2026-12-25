@@ -18,7 +18,7 @@ export function BrandLogo({
     size === "sm" ? "text-base" : size === "lg" ? "text-2xl" : "text-lg";
 
   return (
-    <Link href={href} className="group inline-flex items-center gap-2.5 focus:outline-none">
+    <Link href={href} className="group inline-flex items-center gap-2.5 rounded-xl">
       <span
         className={`relative flex ${iconSize} shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-slate-900 shadow-sm ring-1 ring-emerald-500/20 transition-transform duration-200 group-hover:scale-105`}
       >
