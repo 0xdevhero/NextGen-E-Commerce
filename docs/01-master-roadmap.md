@@ -1,58 +1,23 @@
-# NextGen E-Commerce — Master Plan & Architecture Checklist
+# NextGen E-Commerce — Architecture & Implementation Status
 
-This document tracks the progress of all design and development phases. Each item is marked `[x]` upon completion.
-
----
-
-## Part A: 6-Level Design & Architecture Checklist
-
-### 1. System Architecture Design *(Done)*
-- [x] High-level 3-Tier Architecture & Tech Stack selection (Phase 1)
-- [x] Real-Time SSE (Server-Sent Events) stock sync flow
-- [ ] Role-Based Access Control (RBAC) permission matrix
-
-### 2. Database & Data Design *(Done)*
-- [x] Complete Enhanced ERD (for Report `Figure 4.3`)
-- [x] Full Data Dictionary (9 core tables + enhanced fields + `Return_Status_History`)
-- [x] Constraints (`stock_quantity >= 0`, unique rules) & Search Indexes
-
-### 3. Process & Behavioral Design *(Done)*
-- [x] Use Case Summary (Customer, Seller, Admin)
-- [x] Proposed System DFD Level 1 (for Report `Figure 4.2`)
-- [x] Sequence Diagrams:
-  - [x] Atomic Checkout & Race-Condition Lock
-  - [x] Verified Review & Automated Flagging
-- [x] Return Lifecycle & Automated Wallet Refund State Machine
-
-### 4. API & Core Algorithm Design *(Done)*
-- [x] Complete REST API Endpoint List (Request/Response contracts)
-- [x] Fuzzy Search & Tag Scoring algorithm spec
-- [x] Atomic Stock Transaction & Concurrency Guard spec
-- [x] Automated Spam/Repetitive Review Flagging rules
-
-### 5. UI/UX & Frontend Design *(Done)*
-- [x] Sitemap & Page Navigation Flow
-- [x] Clean & Minimal Design System (Colors, Typography, Components)
-- [x] Page Blueprints / Wireframes (matching Report `Figure 4.4(a)–(f)`):
-  - [x] Login & Registration (+ One-Click Demo Login)
-  - [x] Home & Smart Search/Filter Page
-  - [x] Product Details & Verified Review Section
-  - [x] Single-Page Checkout & Payment/Wallet
-  - [x] Customer Orders & Return/Refund Tracker
-  - [x] Seller Dashboard
-  - [x] Admin Dashboard & Concurrency Simulator
-
-### 6. Security, Testing & Verification Design *(Done)*
-- [x] Security Checklist (Password hash, Session, Server-side validation)
-- [x] Multi-Session Concurrency Test Plan (Race Condition proof)
-- [x] ACID Rollback & UI Responsiveness Test Plan
+This document summarizes the completed system architecture and implemented modules across all 5 user roles.
 
 ---
 
-## Part B: Implementation Phases (Project Root: `d:\Hero\Daraz`)
-- **Phase 1:** Tech Stack & High-Level Architecture *(Done)*
-- **Phase 2:** Database Design & ERD *(Done)*
-- **Phase 3:** System Diagrams (DFD, Use Case, Sequence, State Machine) *(Done)*
-- **Phase 4:** API Contract, Core Algorithms & UI/UX Blueprints *(Done)*
-- **Phase 5:** Step-by-Step Coding (Project Setup in `d:\Hero\Daraz` → DB → Backend APIs → Frontend UI → Seed Data) *(Up Next)*
-- **Phase 6:** Testing, Concurrency Proof & Final Polish (plus Screenshots for Report `Figure 4.4`)
+## 1. System Architecture
+- **Frontend:** Next.js 15 App Router, React 19, Tailwind CSS v4, collapsible Left Sidebar (`DashboardShell` + `TopBrandBar`)
+- **Backend:** Next.js Route Handlers (`/api/*`) with Edge Middleware (`src/middleware.ts`)
+- **Database:** Neon Serverless PostgreSQL + Prisma ORM (`prisma/schema.prisma`)
+- **Hosting:** Vercel Production (`https://nextgenecommercebd.vercel.app`)
+
+---
+
+## 2. Completed Modules Checklist
+
+- [x] **Authentication & Security:** JWT (`jose`) in `httpOnly` + `Secure` cookies, `bcryptjs` hashing, IP rate limiting on login/register, HTTP security headers, real-time `is_banned` check in `getSession()`.
+- [x] **Storefront & Discovery:** Fuzzy search (`src/lib/search.ts`), category/brand/price/rating filters, flash sales, verified seller badges on cards, product details with Seller Profile Card (`/products/[id]`), and rich Public Seller Storefronts (`/shop/[id]`).
+- [x] **Atomic Checkout & Inventory:** Conditional SQL stock/variant/voucher/wallet deductions inside `$transaction`, server-side delivery fee calculation (`standard` vs `express`).
+- [x] **Customer Portal (`/account/*`):** Overview, Orders, Returns, Wallet Ledger, Wishlist, Support Tickets, Profile & Saved Addresses.
+- [x] **Seller Portal (`/seller/*`):** Analytics & Revenue Overview, Item-level Order Fulfillment, Products & Stock, Customer Q&A, Earnings & Payouts, Seller Support, Public Shop Settings.
+- [x] **Unified Support Portal (`/support/*`):** Dedicated login, Unified Inbox (Customer + Seller tickets), Internal Notes, Canned Replies, Auto-Assignment, Agent Stats & Activity Log, Team Lead Monitor & Refund Approval Queue.
+- [x] **Admin Command Center (`/admin/*`):** Overview & Action Queue, Orders, Returns & Idempotent Refunds, Review Moderation, User Block/Unblock, Seller Verification/Commission/Payouts, Vouchers, Immutable Audit Log.

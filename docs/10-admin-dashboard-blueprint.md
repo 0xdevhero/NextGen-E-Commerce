@@ -47,16 +47,10 @@
 - View all marketplace products across sellers; disable/remove policy-violating listings.
 
 ### H. Vouchers & Campaigns (`/admin/vouchers`)
-- Create & toggle vouchers (`PERCENT` / `FIXED`, `min_order_amount`, `max_uses`, `expires_at`, per-user redemption limit).
+- Create & toggle vouchers (`PERCENT` / `FIXED`, `min_order_amount`, `max_uses`, `expires_at`).
 
-### I. Support Oversight (`/support` & `/support/team`)
-- Direct sidebar link to the Unified Support Portal & Team Lead Dashboard (since `admin` has full `support_lead` capabilities: manage `support_agent` accounts, view SLA, approve refunds).
-
-### J. Reports & Export (`/admin/reports`)
-- Date-range Sales Summary, Top Sellers, Top Products, Return Rate %, Category Breakdown, and **CSV Export**.
-
-### K. System Audit Log (`/admin/audit-log`)
-- Immutable log of all sensitive admin actions (`actor_id`, `action`, `target_type`, `target_id`, `meta`, `created_at`).
+### I. System Audit Log (`/admin/audit-log`)
+- Immutable log of all sensitive admin actions (`admin_id`, `action`, `target_type`, `target_id`, `meta`, `created_at`).
 
 ---
 

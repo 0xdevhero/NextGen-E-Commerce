@@ -14,7 +14,7 @@
 |---|---|---|
 | `support_agent` | Claim/reply to tickets, write internal notes, change status & priority, submit **Refund / Order Cancel approval requests** | Cannot directly approve refunds/cancellations, cannot view team-wide reports, cannot create agents |
 | `support_lead` | All agent capabilities + assign/reassign tickets, **approve/reject Refund & Cancel requests**, view team performance & full activity log, create/manage `support_agent` accounts | — |
-| `admin` | Full system access | — |
+| *(Note: Admin portal `/admin` is strictly separated from Support operations `/support`.)* | | |
 
 - **Login (`/support/login`):** Dedicated login page for support staff. No public self-registration; `support_lead` or `admin` provisions accounts (with forced password change on first login).
 
