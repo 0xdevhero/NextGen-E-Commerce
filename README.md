@@ -6,11 +6,16 @@
 
 ---
 
+## Lead Developer & Architect
+
+- **Developed & Engineered By:** **Md. Hussainur Rahman Hero** (`2022200000061`)
+  - Full-Stack Next.js 15 Architecture, Neon PostgreSQL + Prisma Schema, Role-Based Dashboards (`/account`, `/seller`, `/support`, `/admin`), Security Hardening, UI/UX Design System, Automated Vitest TDD Suite & Vercel Production Deployment.
+
 ## Team Members
 
 | Name | Student ID |
 |---|---|
-| Md. Hussainur Rahman Hero | `2022200000061` |
+| Md. Hussainur Rahman Hero *(Lead Developer)* | `2022200000061` |
 | Dipika Mondal | `2023100000475` |
 | Umme Salma | `2024000000358` |
 | Maksuduer Rahman Shrabon | `2023200000624` |
