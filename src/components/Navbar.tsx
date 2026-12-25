@@ -14,8 +14,8 @@ import {
   LifeBuoy,
   UserCircle,
   Bell,
-  Menu,
-  X,
+  PanelLeftClose,
+  PanelLeftOpen,
   Headset,
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
@@ -29,14 +29,12 @@ interface NotificationRow {
   created_at: string;
 }
 
-export function Navbar() {
-  const { user, logout, cartCount } = useApp();
+export function TopBrandBar() {
+  const { user, cartCount, sidebarOpen, toggleSidebar } = useApp();
   const pathname = usePathname();
-  const router = useRouter();
   const [notifications, setNotifications] = useState<NotificationRow[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [bellOpen, setBellOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
 
   const userId = user?.user_id;
   useEffect(() => {
@@ -54,17 +52,6 @@ export function Navbar() {
       .catch(() => {});
   }, [userId, pathname]);
 
-  // Dashboard portals render their own dedicated left sidebar via DashboardShell
-  const isDashboardRoute =
-    pathname.startsWith("/account") ||
-    (pathname.startsWith("/seller") && pathname !== "/seller/login") ||
-    (pathname.startsWith("/support") && pathname !== "/support/login") ||
-    (pathname.startsWith("/admin") && pathname !== "/admin/login");
-
-  if (isDashboardRoute) {
-    return null;
-  }
-
   const toggleBell = async () => {
     const next = !bellOpen;
     setBellOpen(next);
@@ -74,6 +61,133 @@ export function Navbar() {
       setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
     }
   };
+
+  const isSupportStaff =
+    user?.role === "support_agent" || user?.role === "support_lead";
+  const isAdmin = user?.role === "admin";
+  const isInternalStaff = isSupportStaff || isAdmin;
+  const homeHref = isAdmin ? "/admin" : isSupportStaff ? "/support" : "/";
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div className="flex h-14 items-center justify-between px-4 sm:px-6">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleSidebar}
+            className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+            title={sidebarOpen ? "Hide Sidebar" : "Show Sidebar"}
+            aria-label={sidebarOpen ? "Hide Sidebar" : "Show Sidebar"}
+          >
+            {sidebarOpen ? (
+              <PanelLeftClose className="h-4 w-4" />
+            ) : (
+              <PanelLeftOpen className="h-4 w-4" />
+            )}
+          </button>
+
+          <Link href={homeHref} className="flex items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F85606] text-sm font-bold text-white">
+              N
+            </span>
+            <span className="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
+              NextGen{" "}
+              <span className="hidden font-normal text-slate-500 sm:inline">E-Commerce</span>
+            </span>
+          </Link>
+        </div>
+
+        <div className="flex items-center gap-2.5">
+          {user && (
+            <div className="relative">
+              <button
+                type="button"
+                onClick={toggleBell}
+                className="relative rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50"
+                title="Notifications"
+              >
+                <Bell className="h-4 w-4" />
+                {unreadCount > 0 && (
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#F85606] px-1 text-[10px] font-bold text-white">
+                    {unreadCount}
+                  </span>
+                )}
+              </button>
+              {bellOpen && (
+                <div className="absolute right-0 mt-2 w-72 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl">
+                  <p className="mb-2 text-xs font-bold text-slate-900">Notifications</p>
+                  {notifications.length === 0 ? (
+                    <p className="py-3 text-center text-xs text-slate-500">
+                      No notifications yet.
+                    </p>
+                  ) : (
+                    <div className="max-h-64 space-y-1.5 overflow-y-auto">
+                      {notifications.slice(0, 8).map((n) => (
+                        <Link
+                          key={n.notification_id}
+                          href={n.link || "/account/orders"}
+                          onClick={() => setBellOpen(false)}
+                          className="block rounded-xl bg-slate-50 p-2 text-xs hover:bg-orange-50"
+                        >
+                          <p className="font-semibold text-slate-800">{n.title}</p>
+                          <p className="text-slate-500">{n.message}</p>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          {!isInternalStaff && (
+            <Link
+              href="/checkout"
+              className="relative inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              <ShoppingCart className="h-4 w-4" />
+              <span className="hidden sm:inline">Checkout</span>
+              {cartCount > 0 && (
+                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#F85606] px-1 text-[10px] font-bold text-white">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+          )}
+
+          {user ? (
+            <span className="hidden rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 sm:inline-block">
+              {user.name}
+            </span>
+          ) : (
+            <Link
+              href="/login"
+              className="rounded-lg bg-[#F85606] px-3 py-1.5 text-xs font-semibold text-white hover:bg-orange-600"
+            >
+              Sign In
+            </Link>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export function Navbar() {
+  const { user, logout, cartCount, sidebarOpen, toggleSidebar } = useApp();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  // Dashboard portals render their own dedicated left sidebar via DashboardShell
+  const isDashboardRoute =
+    pathname.startsWith("/account") ||
+    (pathname.startsWith("/seller") && pathname !== "/seller/login") ||
+    (pathname.startsWith("/support") && pathname !== "/support/login") ||
+    (pathname.startsWith("/admin") && pathname !== "/admin/login");
+
+  if (isDashboardRoute || !sidebarOpen) {
+    return null;
+  }
 
   const isSupportStaff =
     user?.role === "support_agent" || user?.role === "support_lead";
@@ -96,29 +210,31 @@ export function Navbar() {
         : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
     }`;
 
-  const navContent = (
-    <div className="flex h-full flex-col justify-between">
-      <div className="space-y-4">
-        <Link href={isAdmin ? "/admin" : isSupportStaff ? "/support" : "/"} className="flex items-center gap-2 px-1">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F85606] text-sm font-bold text-white">
-            N
+  return (
+    <aside className="flex w-full shrink-0 flex-col justify-between border-b border-slate-200 bg-white p-4 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:w-60 lg:border-b-0 lg:border-r">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between px-1">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            Navigation
           </span>
-          <div>
-            <span className="block text-sm font-extrabold tracking-tight text-slate-900">
-              NextGen
-            </span>
-            <span className="block text-[10px] text-slate-400">E-Commerce</span>
-          </div>
-        </Link>
+          <button
+            type="button"
+            onClick={toggleSidebar}
+            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            title="Hide Sidebar"
+          >
+            <PanelLeftClose className="h-4 w-4" />
+          </button>
+        </div>
 
         <nav className="space-y-1">
           {!isInternalStaff && (
             <>
-              <Link href="/" className={linkClass("/")} onClick={() => setMobileOpen(false)}>
+              <Link href="/" className={linkClass("/")}>
                 <Store className="h-4 w-4" />
                 Shop
               </Link>
-              <Link href="/checkout" className={linkClass("/checkout")} onClick={() => setMobileOpen(false)}>
+              <Link href="/checkout" className={linkClass("/checkout")}>
                 <ShoppingCart className="h-4 w-4" />
                 <span>Checkout</span>
                 {cartCount > 0 && (
@@ -132,19 +248,19 @@ export function Navbar() {
 
           {user && !isInternalStaff && (
             <>
-              <Link href="/account" className={linkClass("/account")} onClick={() => setMobileOpen(false)}>
+              <Link href="/account" className={linkClass("/account")}>
                 <UserCircle className="h-4 w-4" />
                 My Account
               </Link>
-              <Link href="/account/orders" className={linkClass("/account/orders")} onClick={() => setMobileOpen(false)}>
+              <Link href="/account/orders" className={linkClass("/account/orders")}>
                 <Package className="h-4 w-4" />
                 Orders
               </Link>
-              <Link href="/account/wishlist" className={linkClass("/account/wishlist")} onClick={() => setMobileOpen(false)}>
+              <Link href="/account/wishlist" className={linkClass("/account/wishlist")}>
                 <Heart className="h-4 w-4" />
                 Wishlist
               </Link>
-              <Link href="/account/support" className={linkClass("/account/support")} onClick={() => setMobileOpen(false)}>
+              <Link href="/account/support" className={linkClass("/account/support")}>
                 <LifeBuoy className="h-4 w-4" />
                 Help & Tickets
               </Link>
@@ -152,21 +268,21 @@ export function Navbar() {
           )}
 
           {user?.role === "seller" && (
-            <Link href="/seller" className={linkClass("/seller")} onClick={() => setMobileOpen(false)}>
+            <Link href="/seller" className={linkClass("/seller")}>
               <Store className="h-4 w-4" />
               Seller Studio
             </Link>
           )}
 
           {(isSupportStaff || isAdmin) && (
-            <Link href="/support" className={linkClass("/support")} onClick={() => setMobileOpen(false)}>
+            <Link href="/support" className={linkClass("/support")}>
               <Headset className="h-4 w-4" />
               Support Desk
             </Link>
           )}
 
           {isAdmin && (
-            <Link href="/admin" className={linkClass("/admin")} onClick={() => setMobileOpen(false)}>
+            <Link href="/admin" className={linkClass("/admin")}>
               <ShieldCheck className="h-4 w-4" />
               Admin Console
             </Link>
@@ -174,7 +290,7 @@ export function Navbar() {
         </nav>
       </div>
 
-      <div className="space-y-2 border-t border-slate-100 pt-3">
+      <div className="mt-4 space-y-2 border-t border-slate-100 pt-3">
         {user && user.role === "customer" && (
           <Link
             href="/account/wallet"
@@ -186,47 +302,6 @@ export function Navbar() {
             </span>
             <span>BDT {user.wallet_balance.toLocaleString()}</span>
           </Link>
-        )}
-
-        {user && (
-          <div className="relative">
-            <button
-              type="button"
-              onClick={toggleBell}
-              className="flex w-full items-center justify-between rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <Bell className="h-3.5 w-3.5" />
-                Notifications
-              </span>
-              {unreadCount > 0 && (
-                <span className="rounded-full bg-[#F85606] px-1.5 py-0.5 text-[10px] font-bold text-white">
-                  {unreadCount}
-                </span>
-              )}
-            </button>
-            {bellOpen && (
-              <div className="mt-2 max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
-                {notifications.length === 0 ? (
-                  <p className="p-2 text-[11px] text-slate-500">No notifications yet.</p>
-                ) : (
-                  <div className="space-y-1">
-                    {notifications.slice(0, 5).map((n) => (
-                      <Link
-                        key={n.notification_id}
-                        href={n.link || "/account/orders"}
-                        onClick={() => setBellOpen(false)}
-                        className="block rounded-lg bg-slate-50 p-2 text-[11px] hover:bg-orange-50"
-                      >
-                        <p className="font-semibold text-slate-800">{n.title}</p>
-                        <p className="text-slate-500">{n.message}</p>
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
         )}
 
         {user ? (
@@ -246,48 +321,6 @@ export function Navbar() {
           </Link>
         )}
       </div>
-    </div>
-  );
-
-  return (
-    <>
-      {/* Mobile top bar */}
-      <header className="sticky top-0 z-40 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F85606] text-xs font-bold text-white">
-            N
-          </span>
-          <span className="text-sm font-bold text-slate-900">NextGen</span>
-        </Link>
-        <div className="flex items-center gap-2">
-          {!isInternalStaff && (
-            <Link href="/checkout" className="relative rounded-lg border border-slate-200 p-2">
-              <ShoppingCart className="h-4 w-4 text-slate-700" />
-              {cartCount > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#F85606] px-1 text-[10px] font-bold text-white">
-                  {cartCount}
-                </span>
-              )}
-            </Link>
-          )}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="rounded-lg border border-slate-200 p-2 text-slate-700"
-            aria-label="Toggle Menu"
-          >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
-        </div>
-      </header>
-
-      {mobileOpen && (
-        <div className="border-b border-slate-200 bg-white p-4 lg:hidden">{navContent}</div>
-      )}
-
-      {/* Desktop Left Sidebar */}
-      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-60 lg:shrink-0 lg:flex-col lg:border-r lg:border-slate-200 lg:bg-white lg:p-4">
-        {navContent}
-      </aside>
-    </>
+    </aside>
   );
 }

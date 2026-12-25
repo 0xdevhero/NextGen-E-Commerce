@@ -43,6 +43,8 @@ interface AppContextType {
   cartTotal: number;
   liveStock: Record<number, number>;
   sseConnected: boolean;
+  sidebarOpen: boolean;
+  toggleSidebar: () => void;
 }
 
 const AppContext = createContext<AppContextType | null>(null);
@@ -53,6 +55,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [liveStock, setLiveStock] = useState<Record<number, number>>({});
   const [sseConnected, setSseConnected] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+
+  const toggleSidebar = useCallback(() => {
+    setSidebarOpen((prev) => !prev);
+  }, []);
 
   const refreshUser = useCallback(async () => {
     try {
@@ -185,6 +192,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         cartTotal,
         liveStock,
         sseConnected,
+        sidebarOpen,
+        toggleSidebar,
       }}
     >
       {children}
