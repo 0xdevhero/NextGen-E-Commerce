@@ -175,34 +175,49 @@ export default function HomePage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      {/* Clean Flash Sale Strip */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-orange-200 bg-gradient-to-r from-orange-50 to-amber-50 px-5 py-3">
-        <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1 rounded-lg bg-[#F85606] px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-white">
-            <Zap className="h-3.5 w-3.5" />
-            Flash Sale
-          </span>
-          <span className="text-sm font-semibold text-slate-800">
-            Limited-stock deals protected by atomic inventory locking
-          </span>
-          <span className="hidden items-center gap-1 rounded-lg bg-white px-2.5 py-1 font-mono text-xs font-bold text-[#F85606] border border-orange-200 sm:inline-flex">
-            <Clock className="h-3.5 w-3.5" />
-            {formatTimer(secondsLeft)}
-          </span>
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 space-y-5">
+      {/* Feature-Rich Vibrant Showcase Hero */}
+      <section className="relative overflow-hidden rounded-2xl border border-emerald-900/20 bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-900 p-6 text-white shadow-sm sm:p-8">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div className="max-w-2xl space-y-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-300">
+              <BadgeCheck className="h-3.5 w-3.5" />
+              Verified Marketplace • Atomic Stock • Instant Wallet Refunds
+            </div>
+            <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              Shop Verified Brands with Zero Overselling
+            </h1>
+            <p className="text-sm text-slate-300">
+              Every review is tied to a delivered order, every flash-sale item is protected by
+              database-level locking, and every return is tracked step by step.
+            </p>
+          </div>
+
+          <div className="flex flex-col items-start gap-2.5 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm lg:items-end">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1 rounded-lg bg-[#EA580C] px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-white">
+                <Zap className="h-3.5 w-3.5" />
+                Flash Sale
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-lg bg-slate-950/60 px-2.5 py-1 font-mono text-xs font-bold text-orange-300">
+                <Clock className="h-3.5 w-3.5" />
+                {formatTimer(secondsLeft)}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setFlashSaleOnly((f) => !f)}
+              className={`rounded-xl px-4 py-2 text-xs font-bold transition-all duration-200 ${
+                flashSaleOnly
+                  ? "bg-emerald-500 text-slate-950 hover:bg-emerald-400"
+                  : "bg-[#EA580C] text-white hover:bg-orange-500"
+              }`}
+            >
+              {flashSaleOnly ? "Showing Flash Deals ✓" : "Explore Flash Deals →"}
+            </button>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={() => setFlashSaleOnly((f) => !f)}
-          className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-            flashSaleOnly
-              ? "bg-[#F85606] text-white"
-              : "bg-white text-[#F85606] border border-orange-200 hover:bg-orange-100"
-          }`}
-        >
-          {flashSaleOnly ? "Showing Flash Deals ✓" : "Filter Flash Deals →"}
-        </button>
-      </div>
+      </section>
 
       {/* Clean Search Header with Live Auto-Suggest */}
       <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
@@ -425,7 +440,7 @@ export default function HomePage() {
                 return (
                   <div
                     key={p.product_id}
-                    className="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md"
+                    className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
                   >
                     <div>
                       <div className="relative bg-slate-50">

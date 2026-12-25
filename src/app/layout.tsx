@@ -1,7 +1,20 @@
 import type { Metadata } from "next";
+import { Rubik, Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/context/AppContext";
 import { Navbar, TopBrandBar } from "@/components/Navbar";
+
+const rubik = Rubik({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-heading",
+});
+
+const nunitoSans = Nunito_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-body",
+});
 
 export const metadata: Metadata = {
   title: "NextGen E-Commerce | Optimized Marketplace",
@@ -15,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${rubik.variable} ${nunitoSans.variable}`}>
       <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
         <AppProvider>
           <div className="flex min-h-screen flex-col">
