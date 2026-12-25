@@ -75,6 +75,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     refreshUser();
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      setSidebarOpen(false);
+    }
     try {
       const saved = localStorage.getItem("nextgen_cart");
       if (saved) setCart(JSON.parse(saved));
