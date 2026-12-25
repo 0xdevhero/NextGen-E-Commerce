@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { User } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
 export default function LoginPage() {
@@ -35,29 +34,6 @@ export default function LoginPage() {
       else router.push("/");
     } catch {
       setError("Network error. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleCustomerDemo = async () => {
-    setError("");
-    setLoading(true);
-    try {
-      const res = await fetch("/api/auth/demo-login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ role: "customer" }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || "Demo login failed.");
-        return;
-      }
-      await refreshUser();
-      router.push("/");
-    } catch {
-      setError("Network error.");
     } finally {
       setLoading(false);
     }
@@ -109,25 +85,13 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-[#F85606] py-2.5 text-sm font-semibold text-white hover:bg-orange-600 disabled:opacity-50"
+            className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
           >
             {loading ? "Signing in..." : "Sign In"}
           </button>
         </form>
 
-        <div className="mt-6 border-t border-slate-100 pt-5">
-          <button
-            type="button"
-            disabled={loading}
-            onClick={handleCustomerDemo}
-            className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 py-2.5 text-xs font-semibold text-slate-700 hover:border-[#F85606] hover:bg-orange-50"
-          >
-            <User className="h-4 w-4 text-[#F85606]" />
-            One-Click Demo Customer Access
-          </button>
-        </div>
-
-        <div className="mt-6 space-y-2 text-center text-xs text-slate-500">
+        <div className="mt-6 space-y-2 border-t border-slate-100 pt-5 text-center text-xs text-slate-500">
           <p>
             New to NextGen?{" "}
             <Link href="/register" className="font-semibold text-[#F85606] hover:underline">

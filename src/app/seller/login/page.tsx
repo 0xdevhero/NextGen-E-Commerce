@@ -43,26 +43,6 @@ export default function SellerLoginPage() {
     }
   };
 
-  const handleSellerDemo = async () => {
-    setError("");
-    setLoading(true);
-    try {
-      const res = await fetch("/api/auth/demo-login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ role: "seller" }),
-      });
-      if (!res.ok) {
-        setError("Demo seller login failed.");
-        return;
-      }
-      await refreshUser();
-      router.push("/seller");
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <div className="mx-auto flex max-w-md flex-col justify-center px-4 py-12">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
@@ -112,25 +92,13 @@ export default function SellerLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-blue-600 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+            className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
           >
             {loading ? "Signing in..." : "Sign In to Seller Center"}
           </button>
         </form>
 
-        <div className="mt-6 border-t border-slate-100 pt-5">
-          <button
-            type="button"
-            disabled={loading}
-            onClick={handleSellerDemo}
-            className="flex w-full items-center justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 py-2.5 text-xs font-semibold text-blue-800 hover:bg-blue-100"
-          >
-            <Store className="h-4 w-4" />
-            One-Click Demo Seller Access (TechHub BD)
-          </button>
-        </div>
-
-        <p className="mt-5 text-center text-xs text-slate-500">
+        <p className="mt-5 border-t border-slate-100 pt-4 text-center text-xs text-slate-500">
           Want to open a shop?{" "}
           <Link href="/register" className="font-semibold text-blue-600 hover:underline">
             Register as Seller
