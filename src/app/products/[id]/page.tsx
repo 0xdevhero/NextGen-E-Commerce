@@ -201,12 +201,7 @@ export default function ProductDetailPage({
       body: JSON.stringify({ reason: "Flagged by customer for admin review" }),
     });
     if (res.ok) {
-      setFlagMsg("Review flagged for administrator moderation.");
-      setProduct((prev) =>
-        prev
-          ? { ...prev, reviews: prev.reviews.filter((r) => r.review_id !== reviewId) }
-          : null
-      );
+      setFlagMsg("Review reported for administrator moderation.");
     }
   };
 
@@ -368,6 +363,32 @@ export default function ProductDetailPage({
             )}
           </div>
           {addedMsg && <p className="mt-2 text-xs font-semibold text-emerald-600">{addedMsg}</p>}
+
+          {/* Prominent Seller Profile Card */}
+          <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-[#F85606]">
+                <Store className="h-5 w-5" />
+              </div>
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-slate-900">
+                    {product.seller.shop_name}
+                  </span>
+                  {product.seller.is_verified && (
+                    <BadgeCheck className="h-3.5 w-3.5 text-emerald-600" />
+                  )}
+                </div>
+                <p className="text-[11px] text-slate-500">Contact: {product.seller.contact}</p>
+              </div>
+            </div>
+            <Link
+              href={`/shop/${product.seller.seller_id}`}
+              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:border-[#F85606] hover:text-[#F85606]"
+            >
+              Visit Seller Profile →
+            </Link>
+          </div>
         </div>
       </div>
 

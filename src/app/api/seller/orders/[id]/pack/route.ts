@@ -25,7 +25,8 @@ export async function PATCH(
       include: { order_items: { include: { product: true } } },
     });
 
-    if (!order || !order.order_items.some((oi) => oi.product.seller_id === seller.seller_id)) {
+    const sellerItems = order?.order_items.filter((oi) => oi.product.seller_id === seller.seller_id) ?? [];
+    if (!order || sellerItems.length === 0) {
       return NextResponse.json({ error: "Order not found for your shop." }, { status: 404 });
     }
 
@@ -36,18 +37,37 @@ export async function PATCH(
       );
     }
 
-    const updated = await prisma.order.update({
-      where: { order_id: orderId },
-      data: { order_status: "Packed" },
-    });
+    const updated = await prisma.$transaction(async (tx) => {
+      await tx.orderItem.updateMany({
+        where: {
+          order_id: orderId,
+          order_item_id: { in: sellerItems.map((i) => i.order_item_id) },
+        },
+        data: { item_status: "Packed" },
+      });
 
-    await prisma.notification.create({
-      data: {
-        user_id: order.user_id,
-        title: `Order #${orderId} Packed`,
-        message: `${seller.shop_name} has packed your order and it is ready for courier pickup.`,
-        link: "/orders",
-      },
+      const remainingUnpacked = await tx.orderItem.count({
+        where: { order_id: orderId, item_status: { not: "Packed" } },
+      });
+
+      const nextOrder =
+        remainingUnpacked === 0
+          ? await tx.order.update({
+              where: { order_id: orderId },
+              data: { order_status: "Packed" },
+            })
+          : order;
+
+      await tx.notification.create({
+        data: {
+          user_id: order.user_id,
+          title: `Order #${orderId} Packed`,
+          message: `${seller.shop_name} has packed your items and they are ready for courier pickup.`,
+          link: "/account/orders",
+        },
+      });
+
+      return nextOrder;
     });
 
     return NextResponse.json({ order: updated });

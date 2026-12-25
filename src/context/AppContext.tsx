@@ -8,8 +8,9 @@ export interface AuthUser {
   email: string;
   phone?: string | null;
   address?: string | null;
-  role: "customer" | "seller" | "admin";
+  role: "customer" | "seller" | "support_agent" | "support_lead" | "admin";
   wallet_balance: number;
+  must_change_password?: boolean;
   seller?: {
     seller_id: number;
     shop_name: string;

@@ -8,7 +8,7 @@ async function main() {
 
   // Clear existing data in dependency order and reset PostgreSQL identity sequences
   await prisma.$executeRawUnsafe(
-    'TRUNCATE TABLE "Wishlist_Items", "Support_Tickets", "Return_Status_History", "Returns", "Reviews", "Payments", "Order_Items", "Orders", "Product_Questions", "Product_Variants", "Vouchers", "Saved_Addresses", "Notifications", "Wallet_Transactions", "Products", "Categories", "Sellers", "Users" RESTART IDENTITY CASCADE;'
+    'TRUNCATE TABLE "Admin_Audit_Logs", "Seller_Payouts", "Support_Approvals", "Agent_Statuses", "Agent_Activities", "Ticket_Messages", "Wishlist_Items", "Support_Tickets", "Return_Status_History", "Returns", "Reviews", "Payments", "Order_Items", "Orders", "Product_Questions", "Product_Variants", "Vouchers", "Saved_Addresses", "Notifications", "Wallet_Transactions", "Products", "Categories", "Sellers", "Users" RESTART IDENTITY CASCADE;'
   );
 
   const passwordHash = await bcrypt.hash("password123", 10);
@@ -501,15 +501,121 @@ async function main() {
     },
   });
 
-  await prisma.supportTicket.create({
+  const supportLead1 = await prisma.user.create({
+    data: {
+      name: "Farhana Rahman (Support Lead)",
+      email: "support.lead@nextgen.bd",
+      password: passwordHash,
+      phone: "01911-000001",
+      role: "support_lead",
+    },
+  });
+
+  const supportAgent1 = await prisma.user.create({
+    data: {
+      name: "Karim Ahmed",
+      email: "karim.support@nextgen.bd",
+      password: passwordHash,
+      phone: "01911-000002",
+      role: "support_agent",
+    },
+  });
+
+  const supportAgent2 = await prisma.user.create({
+    data: {
+      name: "Nadia Islam",
+      email: "nadia.support@nextgen.bd",
+      password: passwordHash,
+      phone: "01911-000003",
+      role: "support_agent",
+    },
+  });
+
+  await prisma.agentStatus.createMany({
+    data: [
+      { agent_id: supportLead1.user_id, status: "ONLINE" },
+      { agent_id: supportAgent1.user_id, status: "ONLINE" },
+      { agent_id: supportAgent2.user_id, status: "AWAY" },
+    ],
+  });
+
+  const ticket1 = await prisma.supportTicket.create({
     data: {
       user_id: customer1.user_id,
+      requester_type: "customer",
       order_id: order1.order_id,
+      assigned_to: supportAgent1.user_id,
+      category: "ORDER",
+      priority: "NORMAL",
       subject: "Question about warranty card for Desk Lamp",
       message: "Hi support, does the Xiaomi Smart Desk Lamp include a 6-month replacement warranty?",
-      status: "In Progress",
+      status: "WAITING_ON_CUSTOMER",
       admin_reply: "Hello! Yes, TechHub BD provides a 6-month official replacement warranty.",
+      first_response_at: new Date(),
     },
+  });
+
+  await prisma.ticketMessage.createMany({
+    data: [
+      {
+        ticket_id: ticket1.ticket_id,
+        sender_id: customer1.user_id,
+        sender_role: "customer",
+        body: "Hi support, does the Xiaomi Smart Desk Lamp include a 6-month replacement warranty?",
+        is_internal: false,
+      },
+      {
+        ticket_id: ticket1.ticket_id,
+        sender_id: supportAgent1.user_id,
+        sender_role: "support_agent",
+        body: "Checked with TechHub BD warranty policy — 6 months replacement covered.",
+        is_internal: true,
+      },
+      {
+        ticket_id: ticket1.ticket_id,
+        sender_id: supportAgent1.user_id,
+        sender_role: "support_agent",
+        body: "Hello! Yes, TechHub BD provides a 6-month official replacement warranty.",
+        is_internal: false,
+      },
+    ],
+  });
+
+  const ticket2 = await prisma.supportTicket.create({
+    data: {
+      user_id: sellerUser1.user_id,
+      requester_type: "seller",
+      category: "SELLER_PAYOUT",
+      priority: "HIGH",
+      subject: "Monthly payout schedule inquiry",
+      message: "Hello team, when will this week's settled orders be available for payout?",
+      status: "OPEN",
+    },
+  });
+
+  await prisma.ticketMessage.create({
+    data: {
+      ticket_id: ticket2.ticket_id,
+      sender_id: sellerUser1.user_id,
+      sender_role: "seller",
+      body: "Hello team, when will this week's settled orders be available for payout?",
+      is_internal: false,
+    },
+  });
+
+  await prisma.agentActivity.createMany({
+    data: [
+      {
+        agent_id: supportAgent1.user_id,
+        action: "CLAIMED",
+        ticket_id: ticket1.ticket_id,
+      },
+      {
+        agent_id: supportAgent1.user_id,
+        action: "REPLIED",
+        ticket_id: ticket1.ticket_id,
+      },
+    ],
   });
 
   await prisma.wishlistItem.create({

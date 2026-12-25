@@ -18,6 +18,7 @@ export async function GET() {
       address: true,
       role: true,
       wallet_balance: true,
+      must_change_password: true,
       seller: {
         select: {
           seller_id: true,

@@ -92,31 +92,47 @@ export function Navbar() {
             </Link>
             {user && (
               <>
-                <Link href="/orders" className={linkClass("/orders")}>
+                <Link href="/account" className={linkClass("/account")}>
+                  <span className="inline-flex items-center gap-1.5">
+                    <UserCircle className="h-4 w-4" />
+                    My Account
+                  </span>
+                </Link>
+                <Link href="/account/orders" className={linkClass("/account/orders")}>
                   <span className="inline-flex items-center gap-1.5">
                     <Package className="h-4 w-4" />
                     Orders
                   </span>
                 </Link>
-                <Link href="/wishlist" className={linkClass("/wishlist")}>
+                <Link href="/account/wishlist" className={linkClass("/account/wishlist")}>
                   <span className="inline-flex items-center gap-1.5">
                     <Heart className="h-4 w-4" />
                     Wishlist
                   </span>
                 </Link>
-                <Link href="/support" className={linkClass("/support")}>
+                <Link href="/account/support" className={linkClass("/account/support")}>
                   <span className="inline-flex items-center gap-1.5">
                     <LifeBuoy className="h-4 w-4" />
-                    Support
+                    Help
                   </span>
                 </Link>
               </>
             )}
-            {user?.role === "seller" && (
+            {(user?.role === "seller" || user?.role === "admin") && (
               <Link href="/seller" className={linkClass("/seller")}>
                 <span className="inline-flex items-center gap-1.5">
                   <Store className="h-4 w-4" />
                   Seller Studio
+                </span>
+              </Link>
+            )}
+            {(user?.role === "support_agent" ||
+              user?.role === "support_lead" ||
+              user?.role === "admin") && (
+              <Link href="/support" className={linkClass("/support")}>
+                <span className="inline-flex items-center gap-1.5">
+                  <LifeBuoy className="h-4 w-4" />
+                  Support Desk
                 </span>
               </Link>
             )}
@@ -191,7 +207,7 @@ export function Navbar() {
 
           {user && user.role === "customer" && (
             <Link
-              href="/orders"
+              href="/account/wallet"
               className="hidden items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 sm:inline-flex"
               title="Refund Wallet Balance"
             >
@@ -216,7 +232,7 @@ export function Navbar() {
           {user ? (
             <div className="flex items-center gap-2">
               <Link
-                href="/profile"
+                href="/account/profile"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
                 title="Edit Profile & Password"
               >
@@ -249,21 +265,28 @@ export function Navbar() {
           <Link href="/" className={linkClass("/")}>
             Shop
           </Link>
-          <Link href="/orders" className={linkClass("/orders")}>
+          <Link href="/account" className={linkClass("/account")}>
+            Account
+          </Link>
+          <Link href="/account/orders" className={linkClass("/account/orders")}>
             Orders
           </Link>
-          <Link href="/wishlist" className={linkClass("/wishlist")}>
+          <Link href="/account/wishlist" className={linkClass("/account/wishlist")}>
             Wishlist
           </Link>
-          <Link href="/support" className={linkClass("/support")}>
-            Support
+          <Link href="/account/support" className={linkClass("/account/support")}>
+            Help
           </Link>
-          <Link href="/profile" className={linkClass("/profile")}>
-            Profile
-          </Link>
-          {user.role === "seller" && (
+          {(user.role === "seller" || user.role === "admin") && (
             <Link href="/seller" className={linkClass("/seller")}>
               Seller Studio
+            </Link>
+          )}
+          {(user.role === "support_agent" ||
+            user.role === "support_lead" ||
+            user.role === "admin") && (
+            <Link href="/support" className={linkClass("/support")}>
+              Support Desk
             </Link>
           )}
           {user.role === "admin" && (

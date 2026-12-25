@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
-import { setSessionCookie } from "@/lib/auth";
+import { setSessionCookie, type UserRole } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
   try {
@@ -23,11 +23,18 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
     }
 
+    if (user.is_banned) {
+      return NextResponse.json(
+        { error: "Your account has been suspended. Please contact Support." },
+        { status: 403 }
+      );
+    }
+
     await setSessionCookie({
       userId: user.user_id,
       email: user.email,
       name: user.name,
-      role: user.role as "customer" | "seller" | "admin",
+      role: user.role as UserRole,
     });
 
     return NextResponse.json({
@@ -37,6 +44,7 @@ export async function POST(req: NextRequest) {
         email: user.email,
         role: user.role,
         wallet_balance: user.wallet_balance,
+        must_change_password: user.must_change_password,
       },
     });
   } catch (err) {

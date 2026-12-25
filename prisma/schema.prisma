@@ -8,21 +8,30 @@ datasource db {
 }
 
 model User {
-  user_id        Int      @id @default(autoincrement())
-  name           String
-  email          String   @unique
-  password       String
-  phone          String?
-  address        String?
-  role           String   @default("customer") // customer | seller | admin
-  wallet_balance Float    @default(0.0)
-  created_at     DateTime @default(now())
+  user_id              Int      @id @default(autoincrement())
+  name                 String
+  email                String   @unique
+  password             String
+  phone                String?
+  address              String?
+  role                 String   @default("customer") // customer | seller | support_agent | support_lead | admin
+  wallet_balance       Float    @default(0.0)
+  is_banned            Boolean  @default(false)
+  must_change_password Boolean  @default(false)
+  created_at           DateTime @default(now())
 
   seller              Seller?
   orders              Order[]
   reviews             Review[]
   returns             ReturnRequest[]
-  tickets             SupportTicket[]
+  tickets             SupportTicket[]     @relation("UserTickets")
+  assigned_tickets    SupportTicket[]     @relation("AssignedTickets")
+  ticket_messages     TicketMessage[]
+  agent_activities    AgentActivity[]
+  agent_status        AgentStatus?
+  approval_requests   SupportApproval[]   @relation("RequestedApprovals")
+  approval_reviews    SupportApproval[]   @relation("ReviewedApprovals")
+  audit_logs          AdminAuditLog[]
   wishlist            WishlistItem[]
   saved_addresses     SavedAddress[]
   notifications       Notification[]
@@ -33,16 +42,22 @@ model User {
 }
 
 model Seller {
-  seller_id   Int     @id @default(autoincrement())
-  user_id     Int     @unique
-  shop_name   String
-  contact     String
-  description String?
-  is_verified Boolean @default(true)
+  seller_id       Int      @id @default(autoincrement())
+  user_id         Int      @unique
+  shop_name       String
+  contact         String
+  description     String?
+  city            String   @default("Dhaka")
+  logo_url        String?
+  banner_url      String?
+  commission_rate Float    @default(0.05)
+  is_verified     Boolean  @default(true)
+  created_at      DateTime @default(now())
 
   user     User              @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
   products Product[]
   answers  ProductQuestion[]
+  payouts  SellerPayout[]
 
   @@map("Sellers")
 }
@@ -186,6 +201,7 @@ model Order {
   order_items OrderItem[]
   payments    Payment[]
 
+  @@index([user_id])
   @@map("Orders")
 }
 
@@ -196,12 +212,15 @@ model OrderItem {
   variant_label String?
   quantity      Int
   unit_price    Float
+  item_status   String  @default("Confirmed") // Confirmed | Packed | Shipped | Delivered | Cancelled
 
   order   Order          @relation(fields: [order_id], references: [order_id], onDelete: Cascade)
   product Product        @relation(fields: [product_id], references: [product_id], onDelete: Cascade)
   review  Review?
   returns ReturnRequest?
 
+  @@index([order_id])
+  @@index([product_id])
   @@map("Order_Items")
 }
 
@@ -267,19 +286,127 @@ model ReturnStatusHistory {
 }
 
 model SupportTicket {
-  ticket_id   Int      @id @default(autoincrement())
-  user_id     Int
-  order_id    Int?
-  subject     String
-  message     String
-  status      String   @default("Open") // Open | In Progress | Resolved
-  admin_reply String?
-  created_at  DateTime @default(now())
-  updated_at  DateTime @updatedAt
+  ticket_id         Int       @id @default(autoincrement())
+  user_id           Int
+  requester_type    String    @default("customer") // customer | seller
+  order_id          Int?
+  assigned_to       Int?
+  category          String    @default("OTHER")
+  priority          String    @default("NORMAL") // LOW | NORMAL | HIGH | URGENT
+  subject           String
+  message           String
+  status            String    @default("OPEN") // OPEN | IN_PROGRESS | WAITING_ON_CUSTOMER | WAITING_ON_SELLER | RESOLVED | CLOSED
+  admin_reply       String?
+  rating            Int?
+  first_response_at DateTime?
+  resolved_at       DateTime?
+  created_at        DateTime  @default(now())
+  updated_at        DateTime  @updatedAt
 
-  user User @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  user       User              @relation("UserTickets", fields: [user_id], references: [user_id], onDelete: Cascade)
+  assignee   User?             @relation("AssignedTickets", fields: [assigned_to], references: [user_id], onDelete: SetNull)
+  messages   TicketMessage[]
+  activities AgentActivity[]
+  approvals  SupportApproval[]
 
+  @@index([status, priority])
+  @@index([assigned_to, status])
+  @@index([user_id])
   @@map("Support_Tickets")
+}
+
+model TicketMessage {
+  message_id  Int      @id @default(autoincrement())
+  ticket_id   Int
+  sender_id   Int
+  sender_role String
+  body        String
+  is_internal Boolean  @default(false)
+  created_at  DateTime @default(now())
+
+  ticket SupportTicket @relation(fields: [ticket_id], references: [ticket_id], onDelete: Cascade)
+  sender User          @relation(fields: [sender_id], references: [user_id], onDelete: Cascade)
+
+  @@index([ticket_id])
+  @@map("Ticket_Messages")
+}
+
+model AgentActivity {
+  id         Int      @id @default(autoincrement())
+  agent_id   Int
+  action     String // CLAIMED | REPLIED | INTERNAL_NOTE | STATUS_CHANGED | ASSIGNED | REFUND_REQUESTED | REFUND_APPROVED | REFUND_REJECTED | LOGIN | LOGOUT
+  ticket_id  Int?
+  meta       Json?
+  created_at DateTime @default(now())
+
+  agent  User           @relation(fields: [agent_id], references: [user_id], onDelete: Cascade)
+  ticket SupportTicket? @relation(fields: [ticket_id], references: [ticket_id], onDelete: SetNull)
+
+  @@index([agent_id, created_at])
+  @@index([ticket_id])
+  @@map("Agent_Activities")
+}
+
+model AgentStatus {
+  agent_id  Int      @id
+  status    String   @default("OFFLINE") // ONLINE | AWAY | OFFLINE
+  last_seen DateTime @default(now())
+
+  agent User @relation(fields: [agent_id], references: [user_id], onDelete: Cascade)
+
+  @@map("Agent_Statuses")
+}
+
+model SupportApproval {
+  id           Int       @id @default(autoincrement())
+  ticket_id    Int
+  order_id     Int
+  requested_by Int
+  reviewed_by  Int?
+  action_type  String // REFUND | CANCEL_ORDER
+  amount       Float?
+  reason       String
+  status       String    @default("PENDING") // PENDING | APPROVED | REJECTED
+  review_note  String?
+  created_at   DateTime  @default(now())
+  reviewed_at  DateTime?
+
+  ticket    SupportTicket @relation(fields: [ticket_id], references: [ticket_id], onDelete: Cascade)
+  requester User          @relation("RequestedApprovals", fields: [requested_by], references: [user_id], onDelete: Cascade)
+  reviewer  User?         @relation("ReviewedApprovals", fields: [reviewed_by], references: [user_id], onDelete: SetNull)
+
+  @@index([status])
+  @@map("Support_Approvals")
+}
+
+model SellerPayout {
+  payout_id    Int       @id @default(autoincrement())
+  seller_id    Int
+  amount       Float
+  status       String    @default("PENDING") // PENDING | PAID | REJECTED
+  note         String?
+  requested_at DateTime  @default(now())
+  paid_at      DateTime?
+
+  seller Seller @relation(fields: [seller_id], references: [seller_id], onDelete: Cascade)
+
+  @@index([seller_id])
+  @@map("Seller_Payouts")
+}
+
+model AdminAuditLog {
+  log_id      Int      @id @default(autoincrement())
+  admin_id    Int
+  action      String
+  target_type String
+  target_id   String
+  meta        Json?
+  created_at  DateTime @default(now())
+
+  admin User @relation(fields: [admin_id], references: [user_id], onDelete: Cascade)
+
+  @@index([admin_id, created_at])
+  @@map("Admin_Audit_Logs")
 }
 
 model WishlistItem {
