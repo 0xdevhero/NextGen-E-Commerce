@@ -45,7 +45,10 @@ export async function POST(req: NextRequest) {
 
     const orderItem = await prisma.orderItem.findUnique({
       where: { order_item_id: orderItemId },
-      include: { order: true, returns: true },
+      include: {
+        order: { include: { order_items: true } },
+        returns: true,
+      },
     });
 
     if (!orderItem || orderItem.order.user_id !== session.userId) {
@@ -66,7 +69,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const refundAmount = orderItem.unit_price * orderItem.quantity;
+    const itemGross = orderItem.unit_price * orderItem.quantity;
+    const orderSubtotal = orderItem.order.order_items.reduce(
+      (sum, oi) => sum + oi.unit_price * oi.quantity,
+      0
+    );
+    const discountShare =
+      orderItem.order.discount_amount > 0 && orderSubtotal > 0
+        ? (itemGross / orderSubtotal) * orderItem.order.discount_amount
+        : 0;
+    const refundAmount = Math.max(0, Math.round(itemGross - discountShare));
 
     const created = await prisma.returnRequest.create({
       data: {

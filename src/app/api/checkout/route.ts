@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
     const shippingAddress = String(body.shipping_address ?? "");
     const paymentMethod = String(body.payment_method ?? "COD");
     const voucherCode = body.voucher_code ? String(body.voucher_code) : null;
-    const deliveryFee = Number(body.delivery_fee || 0);
+    const deliverySpeed = body.delivery_speed === "express" ? "express" : "standard";
 
     if (!ALLOWED_METHODS.has(paymentMethod)) {
       return NextResponse.json({ error: "Unsupported payment method." }, { status: 400 });
@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
       shippingAddress,
       paymentMethod: paymentMethod as "COD" | "bKash_Demo" | "Card_Demo" | "Wallet",
       voucherCode,
-      deliveryFee,
+      deliverySpeed,
     });
 
     return NextResponse.json({ order }, { status: 201 });

@@ -42,6 +42,16 @@ export async function PATCH(
       }
 
       const wasCompleted = existing.return_status === "Completed";
+      const refundDescription = `Refund credited for Return #${returnId}`;
+      const existingRefundTx = await tx.walletTransaction.findFirst({
+        where: {
+          user_id: existing.user_id,
+          type: "CREDIT",
+          description: refundDescription,
+        },
+      });
+      const shouldCreditRefund =
+        nextStatus === "Completed" && !wasCompleted && !existingRefundTx;
 
       const updated = await tx.returnRequest.update({
         where: { return_id: returnId },
@@ -59,7 +69,7 @@ export async function PATCH(
         },
       });
 
-      if (nextStatus === "Completed" && !wasCompleted) {
+      if (shouldCreditRefund) {
         await tx.user.update({
           where: { user_id: existing.user_id },
           data: {
@@ -71,7 +81,7 @@ export async function PATCH(
             user_id: existing.user_id,
             type: "CREDIT",
             amount: existing.refund_amount,
-            description: `Refund credited for Return #${returnId}`,
+            description: refundDescription,
           },
         });
       }
@@ -80,10 +90,9 @@ export async function PATCH(
         data: {
           user_id: existing.user_id,
           title: `Return #${returnId}: ${nextStatus}`,
-          message:
-            nextStatus === "Completed" && !wasCompleted
-              ? `BDT ${existing.refund_amount.toLocaleString()} has been credited to your NextGen Wallet.`
-              : `Your return request status updated to ${nextStatus}.`,
+          message: shouldCreditRefund
+            ? `BDT ${existing.refund_amount.toLocaleString()} has been credited to your NextGen Wallet.`
+            : `Your return request status updated to ${nextStatus}.`,
           link: "/orders",
         },
       });

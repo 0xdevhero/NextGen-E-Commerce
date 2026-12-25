@@ -22,7 +22,6 @@ export async function POST(
       data: {
         is_flagged: true,
         flag_reason: reason,
-        moderation_status: "flagged",
       },
     });
 

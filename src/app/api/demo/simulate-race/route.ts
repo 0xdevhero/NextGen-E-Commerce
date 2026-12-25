@@ -6,6 +6,13 @@ import { broadcastStockUpdate } from "@/lib/stock-events";
 
 export async function POST(req: NextRequest) {
   try {
+    if (process.env.NODE_ENV === "production" && process.env.ENABLE_DEMO_LOGIN !== "true") {
+      return NextResponse.json(
+        { error: "Race simulation is disabled in production." },
+        { status: 403 }
+      );
+    }
+
     const session = await getSession();
     if (!session || session.role !== "admin") {
       return NextResponse.json({ error: "Admin access required." }, { status: 403 });

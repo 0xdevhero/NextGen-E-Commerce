@@ -11,7 +11,10 @@ export interface SessionPayload {
 const COOKIE_NAME = "nextgen_session";
 
 function getSecretKey(): Uint8Array {
-  const secret = process.env.JWT_SECRET || "nextgen-ecommerce-cse346-secret-key-2026";
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error("JWT_SECRET environment variable is not configured.");
+  }
   return new TextEncoder().encode(secret);
 }
 
@@ -50,6 +53,7 @@ export async function setSessionCookie(payload: SessionPayload): Promise<void> {
   cookieStore.set(COOKIE_NAME, token, {
     httpOnly: true,
     sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge: 60 * 60 * 24 * 7,
   });

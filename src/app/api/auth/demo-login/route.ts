@@ -10,6 +10,13 @@ const DEMO_EMAILS: Record<string, string> = {
 
 export async function POST(req: NextRequest) {
   try {
+    if (process.env.NODE_ENV === "production" && process.env.ENABLE_DEMO_LOGIN !== "true") {
+      return NextResponse.json(
+        { error: "Demo login is disabled in production." },
+        { status: 403 }
+      );
+    }
+
     const body = await req.json();
     const role = String(body.role ?? "customer");
     const email = DEMO_EMAILS[role];

@@ -30,16 +30,31 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const subject = String(body.subject ?? "").trim();
     const message = String(body.message ?? "").trim();
-    const orderId = body.order_id ? Number(body.order_id) : null;
+    const rawOrderId = body.order_id ? Number(body.order_id) : null;
 
     if (!subject || !message) {
       return NextResponse.json({ error: "Subject and message are required." }, { status: 400 });
     }
 
+    let verifiedOrderId: number | null = null;
+    if (rawOrderId !== null) {
+      if (!Number.isInteger(rawOrderId) || rawOrderId <= 0) {
+        return NextResponse.json({ error: "Invalid order ID." }, { status: 400 });
+      }
+      const ownedOrder = await prisma.order.findFirst({
+        where: { order_id: rawOrderId, user_id: session.userId },
+        select: { order_id: true },
+      });
+      if (!ownedOrder) {
+        return NextResponse.json({ error: "Order not found." }, { status: 404 });
+      }
+      verifiedOrderId = ownedOrder.order_id;
+    }
+
     const ticket = await prisma.supportTicket.create({
       data: {
         user_id: session.userId,
-        order_id: orderId && Number.isInteger(orderId) ? orderId : null,
+        order_id: verifiedOrderId,
         subject,
         message,
         status: "Open",

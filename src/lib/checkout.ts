@@ -21,9 +21,16 @@ export async function executeAtomicCheckout(params: {
   shippingAddress: string;
   paymentMethod: "COD" | "bKash_Demo" | "Card_Demo" | "Wallet";
   voucherCode?: string | null;
-  deliveryFee?: number;
+  deliverySpeed?: "standard" | "express";
 }) {
-  const { userId, items, shippingAddress, paymentMethod, voucherCode, deliveryFee = 0 } = params;
+  const {
+    userId,
+    items,
+    shippingAddress,
+    paymentMethod,
+    voucherCode,
+    deliverySpeed = "standard",
+  } = params;
 
   if (!items.length) {
     throw new CheckoutError("Cart is empty.", 400);
@@ -157,7 +164,7 @@ export async function executeAtomicCheckout(params: {
       appliedCode = normalizedCode;
     }
 
-    const safeDeliveryFee = deliveryFee > 0 ? deliveryFee : 0;
+    const safeDeliveryFee = deliverySpeed === "express" ? 60 : 0;
     const totalAmount = Math.max(0, subtotal - discountAmount + safeDeliveryFee);
 
     if (paymentMethod === "Wallet") {
@@ -182,7 +189,7 @@ export async function executeAtomicCheckout(params: {
     }
 
     const txnId = `TXN-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
-    const paymentStatus = paymentMethod === "COD" ? "Pending" : "Paid";
+    const paymentStatus = paymentMethod === "Wallet" ? "Paid" : "Pending";
 
     const order = await tx.order.create({
       data: {

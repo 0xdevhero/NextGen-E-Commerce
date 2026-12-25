@@ -100,7 +100,7 @@ export default function CheckoutPage() {
           shipping_address: address,
           payment_method: paymentMethod,
           voucher_code: appliedVoucher?.code ?? null,
-          delivery_fee: deliveryFee,
+          delivery_speed: deliverySpeed,
         }),
       });
       const data = await res.json();
