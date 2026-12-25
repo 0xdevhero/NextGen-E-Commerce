@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
       prisma.product.findMany({
         include: {
           category: true,
-          seller: { select: { seller_id: true, shop_name: true } },
+          seller: { select: { seller_id: true, shop_name: true, is_verified: true } },
           variants: true,
           reviews: {
             where: { moderation_status: "approved" },
@@ -70,6 +70,7 @@ export async function GET(req: NextRequest) {
         category_name: p.category.category_name,
         seller_id: p.seller.seller_id,
         shop_name: p.seller.shop_name,
+        seller_verified: p.seller.is_verified,
         variantCount: p.variants.length,
         avgRating,
         reviewCount,

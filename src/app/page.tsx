@@ -14,6 +14,8 @@ import {
   Heart,
   Zap,
   Clock,
+  BadgeCheck,
+  Store,
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
@@ -30,7 +32,9 @@ interface ProductItem {
   stock_quantity: number;
   image_url: string | null;
   category_name: string;
+  seller_id: number;
   shop_name: string;
+  seller_verified?: boolean;
   variantCount: number;
   avgRating: number;
   reviewCount: number;
@@ -482,6 +486,17 @@ export default function HomePage() {
                           className="mt-1.5 block line-clamp-2 text-sm font-semibold text-slate-900 hover:text-[#F85606]"
                         >
                           {p.product_name}
+                        </Link>
+
+                        <Link
+                          href={`/shop/${p.seller_id}`}
+                          className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 hover:text-[#F85606]"
+                        >
+                          <Store className="h-3 w-3" />
+                          <span>{p.shop_name}</span>
+                          {p.seller_verified && (
+                            <BadgeCheck className="h-3.5 w-3.5 text-emerald-600" />
+                          )}
                         </Link>
 
                         <div className="mt-2 flex items-center justify-between text-xs text-slate-500">

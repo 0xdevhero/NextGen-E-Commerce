@@ -110,34 +110,33 @@ export default function SellerStorefrontPage({
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div className="h-28 bg-gradient-to-r from-slate-900 via-slate-800 to-[#F85606]" />
         <div className="px-6 pb-6">
-          <div className="-mt-10 flex flex-wrap items-end justify-between gap-4">
-            <div className="flex items-end gap-4">
-              <div className="flex h-20 w-20 items-center justify-center rounded-2xl border-4 border-white bg-orange-50 text-[#F85606] shadow-md">
-                {seller.logo_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={seller.logo_url}
-                    alt={seller.shop_name}
-                    className="h-full w-full rounded-xl object-cover"
-                  />
-                ) : (
-                  <Store className="h-9 w-9" />
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+            <div className="-mt-10 flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border-4 border-white bg-orange-50 text-[#F85606] shadow-md">
+              {seller.logo_url ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={seller.logo_url}
+                  alt={seller.shop_name}
+                  className="h-full w-full rounded-xl object-cover"
+                />
+              ) : (
+                <Store className="h-9 w-9" />
+              )}
+            </div>
+            <div className="pt-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-2xl font-extrabold text-slate-900">{seller.shop_name}</h1>
+                {seller.is_verified && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                    <BadgeCheck className="h-3.5 w-3.5" />
+                    Verified Seller
+                  </span>
                 )}
               </div>
-              <div className="pt-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-2xl font-extrabold text-slate-900">{seller.shop_name}</h1>
-                  {seller.is_verified && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
-                      <BadgeCheck className="h-3.5 w-3.5" />
-                      Verified Seller
-                    </span>
-                  )}
-                </div>
-                <p className="mt-1 text-sm text-slate-600">
-                  {seller.description || "Official verified storefront on NextGen E-Commerce."}
-                </p>
-                <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-slate-500">
+              <p className="mt-1 text-sm text-slate-600">
+                {seller.description || "Official verified storefront on NextGen E-Commerce."}
+              </p>
+              <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-slate-500">
                   <span className="inline-flex items-center gap-1">
                     <MapPin className="h-3.5 w-3.5" />
                     {seller.city}
@@ -152,7 +151,6 @@ export default function SellerStorefrontPage({
                 </div>
               </div>
             </div>
-          </div>
 
           {/* Live Store Metrics */}
           <div className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-5 sm:grid-cols-4">

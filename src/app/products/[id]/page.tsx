@@ -258,10 +258,16 @@ export default function ProductDetailPage({
               <span className="text-slate-500">({product.reviewCount} verified reviews)</span>
               <Link
                 href={`/shop/${product.seller.seller_id}`}
-                className="inline-flex items-center gap-1 font-semibold text-blue-600 hover:underline"
+                className="inline-flex items-center gap-1.5 font-semibold text-blue-600 hover:underline"
               >
                 <Store className="h-3.5 w-3.5" />
-                {product.seller.shop_name}
+                <span>{product.seller.shop_name}</span>
+                {product.seller.is_verified && (
+                  <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                    <BadgeCheck className="h-3 w-3" />
+                    Verified
+                  </span>
+                )}
               </Link>
             </div>
 
@@ -371,12 +377,15 @@ export default function ProductDetailPage({
                 <Store className="h-5 w-5" />
               </div>
               <div>
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-xs font-bold text-slate-900">
                     {product.seller.shop_name}
                   </span>
                   {product.seller.is_verified && (
-                    <BadgeCheck className="h-3.5 w-3.5 text-emerald-600" />
+                    <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                      <BadgeCheck className="h-3 w-3" />
+                      Verified Seller
+                    </span>
                   )}
                 </div>
                 <p className="text-[11px] text-slate-500">Contact: {product.seller.contact}</p>
