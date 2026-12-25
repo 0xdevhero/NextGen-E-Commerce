@@ -1,19 +1,15 @@
-import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
+import { prisma } from "@/lib/prisma";
+import {
+  SESSION_COOKIE_NAME,
+  signSessionToken,
+  verifySessionToken,
+  type SessionPayload,
+  type UserRole,
+} from "@/lib/jwt";
 
-export type UserRole =
-  | "customer"
-  | "seller"
-  | "support_agent"
-  | "support_lead"
-  | "admin";
-
-export interface SessionPayload {
-  userId: number;
-  email: string;
-  name: string;
-  role: UserRole;
-}
+export type { SessionPayload, UserRole };
+export { signSessionToken, verifySessionToken };
 
 export function getDashboardPathForRole(role: string): string {
   switch (role) {
@@ -29,49 +25,33 @@ export function getDashboardPathForRole(role: string): string {
   }
 }
 
-const COOKIE_NAME = "nextgen_session";
-
-function getSecretKey(): Uint8Array {
-  const secret = process.env.JWT_SECRET;
-  if (!secret) {
-    throw new Error("JWT_SECRET environment variable is not configured.");
-  }
-  return new TextEncoder().encode(secret);
-}
-
-export async function signSessionToken(payload: SessionPayload): Promise<string> {
-  return new SignJWT({ ...payload })
-    .setProtectedHeader({ alg: "HS256" })
-    .setIssuedAt()
-    .setExpirationTime("7d")
-    .sign(getSecretKey());
-}
-
-export async function verifySessionToken(token: string): Promise<SessionPayload | null> {
-  try {
-    const { payload } = await jwtVerify(token, getSecretKey());
-    return {
-      userId: Number(payload.userId),
-      email: String(payload.email),
-      name: String(payload.name),
-      role: payload.role as UserRole,
-    };
-  } catch {
-    return null;
-  }
-}
-
 export async function getSession(): Promise<SessionPayload | null> {
   const cookieStore = await cookies();
-  const token = cookieStore.get(COOKIE_NAME)?.value;
+  const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   if (!token) return null;
-  return verifySessionToken(token);
+  const payload = await verifySessionToken(token);
+  if (!payload) return null;
+
+  const dbUser = await prisma.user.findUnique({
+    where: { user_id: payload.userId },
+    select: { is_banned: true, role: true, name: true, email: true },
+  });
+  if (!dbUser || dbUser.is_banned) {
+    return null;
+  }
+
+  return {
+    userId: payload.userId,
+    email: dbUser.email,
+    name: dbUser.name,
+    role: dbUser.role as UserRole,
+  };
 }
 
 export async function setSessionCookie(payload: SessionPayload): Promise<void> {
   const token = await signSessionToken(payload);
   const cookieStore = await cookies();
-  cookieStore.set(COOKIE_NAME, token, {
+  cookieStore.set(SESSION_COOKIE_NAME, token, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
@@ -82,5 +62,5 @@ export async function setSessionCookie(payload: SessionPayload): Promise<void> {
 
 export async function clearSessionCookie(): Promise<void> {
   const cookieStore = await cookies();
-  cookieStore.delete(COOKIE_NAME);
+  cookieStore.delete(SESSION_COOKIE_NAME);
 }
