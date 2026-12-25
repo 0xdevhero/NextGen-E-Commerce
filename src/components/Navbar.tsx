@@ -17,6 +17,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Headset,
+  ChevronDown,
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -31,11 +32,13 @@ interface NotificationRow {
 }
 
 export function TopBrandBar() {
-  const { user, cartCount, sidebarOpen, toggleSidebar } = useApp();
+  const { user, logout, cartCount, sidebarOpen, toggleSidebar } = useApp();
   const pathname = usePathname();
+  const router = useRouter();
   const [notifications, setNotifications] = useState<NotificationRow[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [bellOpen, setBellOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
 
   const userId = user?.user_id;
   useEffect(() => {
@@ -70,13 +73,13 @@ export function TopBrandBar() {
   const homeHref = isAdmin ? "/admin" : isSupportStaff ? "/support" : "/";
 
   return (
-    <header className="glass-surface sticky top-0 z-40 border-b border-stone-200/80">
+    <header className="glass-surface sticky top-0 z-40 border-b border-slate-200/80">
       <div className="flex h-15 items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={toggleSidebar}
-            className="rounded-xl border border-stone-200 bg-white/70 p-1.5 text-stone-600 transition hover:bg-stone-100 hover:text-stone-950"
+            className="rounded-xl border border-slate-200 bg-white p-1.5 text-slate-600 transition hover:border-indigo-300 hover:bg-indigo-50/50 hover:text-indigo-600"
             title={sidebarOpen ? "Hide Sidebar" : "Show Sidebar"}
             aria-label={sidebarOpen ? "Hide Sidebar" : "Show Sidebar"}
           >
@@ -149,18 +152,63 @@ export function TopBrandBar() {
           )}
 
           {user ? (
-            <div className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white/90 py-1 pl-1.5 pr-3 shadow-2xs">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-stone-900 text-[11px] font-bold text-white">
-                {user.name.charAt(0).toUpperCase()}
-              </span>
-              <span className="hidden text-xs font-semibold text-stone-800 sm:inline">
-                {user.name}
-              </span>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setUserMenuOpen((prev) => !prev)}
+                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white py-1 pl-1.5 pr-2.5 shadow-2xs transition hover:border-indigo-300 hover:bg-slate-50"
+              >
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-600 text-[11px] font-bold text-white">
+                  {user.name.charAt(0).toUpperCase()}
+                </span>
+                <span className="hidden text-xs font-semibold text-slate-700 sm:inline">
+                  {user.name}
+                </span>
+                <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+              </button>
+
+              {userMenuOpen && (
+                <div className="absolute right-0 z-50 mt-2 w-48 rounded-2xl border border-slate-200 bg-white/95 p-1.5 shadow-xl backdrop-blur-xl animate-fade-up">
+                  <Link
+                    href={homeHref === "/" ? "/account" : homeHref}
+                    onClick={() => setUserMenuOpen(false)}
+                    className="block rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700"
+                  >
+                    Dashboard
+                  </Link>
+                  {!isInternalStaff && (
+                    <Link
+                      href="/account/orders"
+                      onClick={() => setUserMenuOpen(false)}
+                      className="block rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700"
+                    >
+                      My Orders
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const role = user.role;
+                      setUserMenuOpen(false);
+                      await logout();
+                      if (role === "support_agent" || role === "support_lead")
+                        router.push("/support/login");
+                      else if (role === "admin") router.push("/admin/login");
+                      else if (role === "seller") router.push("/seller/login");
+                      else router.push("/login");
+                    }}
+                    className="mt-1 flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold text-red-600 hover:bg-red-50"
+                  >
+                    <LogOut className="h-3.5 w-3.5" />
+                    Logout
+                  </button>
+                </div>
+              )}
             </div>
           ) : (
             <Link
               href="/login"
-              className="rounded-xl bg-stone-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-stone-800"
+              className="rounded-xl bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-indigo-700"
             >
               Sign In
             </Link>
@@ -204,12 +252,12 @@ export function Navbar() {
   const linkClass = (href: string) =>
     `flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all duration-150 ${
       pathname === href
-        ? "bg-stone-900 text-white shadow-sm"
-        : "text-stone-600 hover:bg-stone-100 hover:text-stone-950"
+        ? "bg-indigo-600 text-white shadow-sm"
+        : "text-slate-600 hover:bg-indigo-50/60 hover:text-indigo-700"
     }`;
 
   return (
-    <aside className="glass-surface flex w-full shrink-0 flex-col justify-between border-b border-stone-200/80 p-4 lg:sticky lg:top-15 lg:h-[calc(100vh-3.75rem)] lg:w-60 lg:border-b-0 lg:border-r">
+    <aside className="glass-surface flex w-full shrink-0 flex-col justify-between border-b border-slate-200/80 p-4 lg:sticky lg:top-15 lg:h-[calc(100vh-3.75rem)] lg:w-60 lg:border-b-0 lg:border-r">
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">

@@ -13,6 +13,7 @@ import {
   MessageSquare,
   Search,
 } from "lucide-react";
+import { CustomSelect } from "@/components/CustomSelect";
 
 interface ShopData {
   seller: {
@@ -204,30 +205,28 @@ export default function SellerStorefrontPage({
           />
         </div>
         <div className="flex flex-wrap gap-2">
-          <select
+          <CustomSelect
             value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium"
-          >
-            <option value="all">All Categories</option>
-            {categories.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
-          <select
+            onChange={setCategory}
+            ariaLabel="Filter by category"
+            options={[
+              { value: "all", label: "All Categories" },
+              ...categories.map((c) => ({ value: c, label: c })),
+            ]}
+          />
+          <CustomSelect
             value={sort}
-            onChange={(e) =>
-              setSort(e.target.value as "newest" | "best_selling" | "price_asc" | "top_rated")
+            onChange={(v) =>
+              setSort(v as "newest" | "best_selling" | "price_asc" | "top_rated")
             }
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium"
-          >
-            <option value="newest">Newest</option>
-            <option value="best_selling">Best Selling</option>
-            <option value="price_asc">Price: Low to High</option>
-            <option value="top_rated">Top Rated</option>
-          </select>
+            ariaLabel="Sort products"
+            options={[
+              { value: "newest", label: "Newest" },
+              { value: "best_selling", label: "Best Selling" },
+              { value: "price_asc", label: "Price: Low to High" },
+              { value: "top_rated", label: "Top Rated" },
+            ]}
+          />
         </div>
       </div>
 

@@ -19,6 +19,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { CustomSelect } from "@/components/CustomSelect";
 
 interface ProductItem {
   product_id: number;
@@ -177,46 +178,46 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 space-y-5">
-      {/* Luxury Editorial Liquid Glass Hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-stone-800 bg-stone-950 p-7 text-stone-50 shadow-lg sm:p-10">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-amber-600/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-stone-700/30 blur-3xl" />
+      {/* Airy Friendly Aesthetic Hero */}
+      <section className="relative overflow-hidden rounded-3xl border border-indigo-100 bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-700 p-7 text-white shadow-md sm:p-10">
+        <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-emerald-400/15 blur-3xl" />
         <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-300">
-              <BadgeCheck className="h-3.5 w-3.5" />
-              Curated Marketplace • Atomic Stock • Instant Wallet Refunds
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-indigo-50 backdrop-blur-sm">
+              <BadgeCheck className="h-3.5 w-3.5 text-emerald-300" />
+              Verified Marketplace • Atomic Stock • Instant Refunds
             </div>
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
-              Curated Quality, Verified at Every Step
+            <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              Shop Verified Brands with Peace of Mind
             </h1>
-            <p className="text-sm leading-relaxed text-stone-300">
+            <p className="text-sm leading-relaxed text-indigo-100">
               Every review comes from a delivered order, every flash-sale drop is protected by
-              database-level locking, and every return is tracked transparently.
+              database-level locking, and every return is tracked step by step.
             </p>
-            <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-medium text-stone-200">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 backdrop-blur-md">
-                <CheckCircle2 className="h-3.5 w-3.5 text-amber-400" />
+            <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-semibold text-white">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 backdrop-blur-md">
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" />
                 Delivered-Only Reviews
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 backdrop-blur-md">
-                <Zap className="h-3.5 w-3.5 text-amber-400" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 backdrop-blur-md">
+                <Zap className="h-3.5 w-3.5 text-amber-300" />
                 Real-Time Stock Lock
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 backdrop-blur-md">
-                <ShieldCheck className="h-3.5 w-3.5 text-amber-400" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 backdrop-blur-md">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" />
                 7-Day Wallet Refunds
               </span>
             </div>
           </div>
 
-          <div className="flex flex-col items-start gap-3 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-xl lg:items-end">
+          <div className="flex flex-col items-start gap-3 rounded-2xl border border-white/20 bg-white/15 p-5 backdrop-blur-xl lg:items-end">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex items-center gap-1 rounded-lg bg-amber-700 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+              <span className="inline-flex items-center gap-1 rounded-lg bg-rose-500 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
                 <Zap className="h-3.5 w-3.5" />
                 Flash Sale
               </span>
-              <span className="inline-flex items-center gap-1 rounded-lg bg-stone-950/70 px-2.5 py-1 font-mono text-xs font-bold text-amber-300">
+              <span className="inline-flex items-center gap-1 rounded-lg bg-slate-900/40 px-2.5 py-1 font-mono text-xs font-bold text-white">
                 <Clock className="h-3.5 w-3.5" />
                 {formatTimer(secondsLeft)}
               </span>
@@ -224,10 +225,10 @@ export default function HomePage() {
             <button
               type="button"
               onClick={() => setFlashSaleOnly((f) => !f)}
-              className={`rounded-xl px-4 py-2 text-xs font-semibold transition-all duration-200 ${
+              className={`rounded-xl px-4 py-2 text-xs font-bold transition-all duration-200 ${
                 flashSaleOnly
-                  ? "bg-white text-stone-950 hover:bg-stone-100"
-                  : "bg-amber-700 text-white hover:bg-amber-600"
+                  ? "bg-emerald-400 text-slate-950 hover:bg-emerald-300"
+                  : "bg-white text-indigo-700 hover:bg-indigo-50"
               }`}
             >
               {flashSaleOnly ? "Showing Flash Deals ✓" : "Explore Flash Deals →"}
@@ -276,16 +277,18 @@ export default function HomePage() {
           </div>
 
           <div className="flex items-center gap-2">
-            <select
+            <CustomSelect
               value={sort}
-              onChange={(e) => setSort(e.target.value)}
-              className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 focus:border-[#F85606] focus:outline-none"
-            >
-              <option value="relevance">Sort: Relevance</option>
-              <option value="price_asc">Price: Low to High</option>
-              <option value="price_desc">Price: High to Low</option>
-              <option value="rating">Top Rated</option>
-            </select>
+              onChange={setSort}
+              ariaLabel="Sort products"
+              className="w-48"
+              options={[
+                { value: "relevance", label: "Sort: Relevance" },
+                { value: "price_asc", label: "Price: Low to High" },
+                { value: "price_desc", label: "Price: High to Low" },
+                { value: "rating", label: "Top Rated" },
+              ]}
+            />
           </div>
         </div>
 
@@ -297,8 +300,8 @@ export default function HomePage() {
               onClick={() => setCategory("")}
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 category === ""
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  ? "bg-indigo-600 text-white shadow-xs"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
               All Products
@@ -310,8 +313,8 @@ export default function HomePage() {
                 onClick={() => setCategory(c.category_name)}
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                   category === c.category_name
-                    ? "bg-stone-900 text-white shadow-xs"
-                    : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                    ? "bg-indigo-600 text-white shadow-xs"
+                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
                 {c.category_name}
@@ -340,39 +343,33 @@ export default function HomePage() {
 
           <div className="space-y-4 text-sm">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">
                 Category
               </label>
-              <select
+              <CustomSelect
                 value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm focus:border-[#F85606] focus:outline-none"
-              >
-                <option value="">All Categories</option>
-                {categories.map((c) => (
-                  <option key={c.category_id} value={c.category_name}>
-                    {c.category_name}
-                  </option>
-                ))}
-              </select>
+                onChange={setCategory}
+                ariaLabel="Filter by category"
+                options={[
+                  { value: "", label: "All Categories" },
+                  ...categories.map((c) => ({ value: c.category_name, label: c.category_name })),
+                ]}
+              />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">
                 Brand
               </label>
-              <select
+              <CustomSelect
                 value={brand}
-                onChange={(e) => setBrand(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm focus:border-[#F85606] focus:outline-none"
-              >
-                <option value="">All Brands</option>
-                {brands.map((b) => (
-                  <option key={b} value={b}>
-                    {b}
-                  </option>
-                ))}
-              </select>
+                onChange={setBrand}
+                ariaLabel="Filter by brand"
+                options={[
+                  { value: "", label: "All Brands" },
+                  ...brands.map((b) => ({ value: b, label: b })),
+                ]}
+              />
             </div>
 
             <div>
@@ -398,18 +395,19 @@ export default function HomePage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">
                 Minimum Rating
               </label>
-              <select
+              <CustomSelect
                 value={minRating}
-                onChange={(e) => setMinRating(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm focus:border-[#F85606] focus:outline-none"
-              >
-                <option value="">Any Rating</option>
-                <option value="4">4★ & above</option>
-                <option value="3">3★ & above</option>
-              </select>
+                onChange={setMinRating}
+                ariaLabel="Filter by minimum rating"
+                options={[
+                  { value: "", label: "Any Rating" },
+                  { value: "4", label: "4★ & above" },
+                  { value: "3", label: "3★ & above" },
+                ]}
+              />
             </div>
 
             <label className="flex cursor-pointer items-center gap-2 pt-1">
@@ -457,7 +455,7 @@ export default function HomePage() {
                 return (
                   <div
                     key={p.product_id}
-                    className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-[0_12px_28px_rgba(0,0,0,0.08)]"
+                    className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
                   >
                     <div>
                       <div className="relative overflow-hidden bg-slate-50">
@@ -606,7 +604,7 @@ export default function HomePage() {
                             <button
                               disabled={outOfStock}
                               onClick={() => handleAdd(p, currentStock)}
-                              className="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:bg-stone-200 disabled:text-stone-500"
+                              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
                             >
                               {addedId === p.product_id ? (
                                 <>
